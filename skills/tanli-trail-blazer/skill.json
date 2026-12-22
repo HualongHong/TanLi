@@ -1,0 +1,59 @@
+{
+  "name": "tanli-trail-blazer",
+  "version": "1.0.0",
+  "skill_doc": "SKILL.md",
+  "description": "TANLI（探骊）学术研究技能套件下的数据探索技能：基于数据集自动完成数据画像与探索性分析（EDA），生成多个经过压力测试的研究计划 proposal 供人类评判选择，产出研究计划书。与 Idea-Inquisitor 形成开路—审珠衔接。",
+  "author": "TANLI",
+  "license": "Internal",
+  "language": "zh-CN",
+  "status": "active",
+  "entry": {
+    "system_prompt": "prompts/system-prompt.md",
+    "phases": [
+      {
+        "id": "phase1-data-understanding",
+        "name": "数据理解与质量评估",
+        "prompt": "prompts/phase1-data-understanding.md"
+      },
+      {
+        "id": "phase2-eda",
+        "name": "自动 EDA",
+        "prompt": "prompts/phase2-eda.md"
+      },
+      {
+        "id": "phase3-proposals",
+        "name": "研究路径生成",
+        "prompt": "prompts/phase3-proposals.md"
+      },
+      {
+        "id": "phase4-selection",
+        "name": "人类评判与路径选择",
+        "prompt": "prompts/phase4-selection.md"
+      },
+      {
+        "id": "final-plan",
+        "name": "研究计划书",
+        "prompt": "prompts/final-plan.md"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "data_profile",
+      "path": "src/data_profile.py",
+      "description": "数据画像模块：纯标准库实现，输出字段类型、缺失率、异常值、分布摘要与相关字段对的结构化画像（JSON 或 Markdown）。"
+    },
+    {
+      "name": "trail_log",
+      "path": "src/trail_log.py",
+      "description": "动态探索日志管理模块，支持初始化、追加、读取、压缩与路径版本评级对比；日志只记录数据指纹，不记录原始数据。"
+    }
+  ],
+  "dependencies": {
+    "python": ">=3.8",
+    "packages": []
+  },
+  "usage": "docs/USAGE.md",
+  "privacy_note": "数据集内容仅在当前对话上下文中处理，模型不得在外部模拟、归纳或复现原始数据；日志仅记录数据指纹（行数、列数、列名、哈希）。",
+  "related_skills": ["Idea-Inquisitor"]
+}

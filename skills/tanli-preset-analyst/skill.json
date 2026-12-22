@@ -1,0 +1,47 @@
+{
+  "name": "tanli-preset-analyst",
+  "version": "0.1.0",
+  "skill_doc": "SKILL.md",
+  "description": "探骊多模态预设数据分析仙姑：七类数据/统计/治理预设契约、QIIME 2 2026.10 默认扩增子链、只读公共连接器、预检与哈希绑定人类审批、证据包与离线半自动演化回放。",
+  "author": "TanLI",
+  "license": "Internal",
+  "language": "zh-CN",
+  "entry": {
+    "system_prompt": "prompts/system-prompt.md",
+    "phases": [
+      {
+        "id": "intake-preflight",
+        "name": "接入、领域预检与公共元数据只读核验",
+        "prompt": "prompts/phase1-intake-preflight.md"
+      },
+      {
+        "id": "plan-review",
+        "name": "RunPlan 物化、压力测试设计与人类 G1/G2/G3 审批",
+        "prompt": "prompts/phase2-plan-review.md"
+      },
+      {
+        "id": "execute-or-bundle",
+        "name": "QIIME 2 / Python / R 受控执行与异机 Bundle 回传",
+        "prompt": "prompts/phase3-execute-or-bundle.md"
+      },
+      {
+        "id": "evidence-and-evolve",
+        "name": "证据包导出、review 门禁与离线半自动演化",
+        "prompt": "prompts/phase4-evidence-and-evolve.md"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "preset_cli",
+      "path": "src/preset_cli.py",
+      "description": "纯标准库统一 CLI：catalog/inspect/preflight/plan/approve/run/bundle/import-results/review/export-evidence、connectors、isa-inspect、policy-check 与 evolve 子命令；stdout 仅输出 JSON。"
+    }
+  ],
+  "dependencies": {
+    "python": ">=3.8",
+    "packages": []
+  },
+  "usage": "docs/USAGE.md",
+  "privacy_note": "默认离线预检；重型计算在仓库外锁定运行时子进程执行；.env 永不读取；公共 API 在线抓取必须显式传 --online。"
+}

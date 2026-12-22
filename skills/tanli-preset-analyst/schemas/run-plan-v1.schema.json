@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tanli.local/schemas/run-plan-v1.schema.json",
+  "title": "RunPlan v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "plan_id",
+    "run_id",
+    "preset_id",
+    "preset_version",
+    "created_at",
+    "inputs",
+    "parameters",
+    "resolved_params",
+    "environment_locks",
+    "dag",
+    "human_gates_required",
+    "decisions",
+    "input_hashes",
+    "plan_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "run-plan/v1"
+    },
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "preset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "preset_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "parameters": {
+      "type": "object"
+    },
+    "resolved_params": {
+      "type": "object"
+    },
+    "environment_locks": {
+      "type": "object"
+    },
+    "dag": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "human_gates_required": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "input_hashes": {
+      "type": "object"
+    },
+    "preflight_report": {
+      "type": "object"
+    },
+    "provenance_policy": {
+      "type": "object"
+    },
+    "plan_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

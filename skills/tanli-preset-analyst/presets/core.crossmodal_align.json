@@ -1,0 +1,160 @@
+{
+  "id": "core.crossmodal_align",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "implemented",
+  "category": "core",
+  "title_zh": "跨模态实验单元/ID 显式映射对齐与深度/时间/fraction 冲突检查",
+  "entry_stage": "preflight",
+  "accepted_inputs": [
+    {
+      "port": "left_table",
+      "semantic_type": "左模态长/宽表",
+      "required": true,
+      "description": "左模态观测或样品表"
+    },
+    {
+      "port": "right_table",
+      "semantic_type": "右模态表",
+      "required": true,
+      "description": "右模态表"
+    },
+    {
+      "port": "id_map",
+      "semantic_type": "键别名映射表 CSV",
+      "required": false,
+      "description": "alias_id -> canonical_id 与层级映射"
+    },
+    {
+      "port": "metadata",
+      "semantic_type": "样本层级元数据",
+      "required": false,
+      "description": "实验单元与 fraction/深度元数据"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "aligned_table",
+      "format": "parquet/csv",
+      "description": "对齐后视图（不覆盖原表）"
+    },
+    {
+      "name": "alignment_report",
+      "format": "json",
+      "description": "未匹配/多匹配与冲突清单"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "left_key": {
+        "type": "string",
+        "default": "canonical_id"
+      },
+      "right_key": {
+        "type": "string",
+        "default": "canonical_id"
+      },
+      "join_keys": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "n_to_m_policy": {
+        "type": "string",
+        "enum": [
+          "error",
+          "aggregate_mean",
+          "aggregate_sum",
+          "aggregate_median"
+        ],
+        "default": "error"
+      },
+      "fraction_spec_policy": {
+        "type": "string",
+        "enum": [
+          "strict_error",
+          "explicit_fraction_column"
+        ],
+        "default": "strict_error"
+      },
+      "fraction_column": {
+        "type": "string"
+      },
+      "depth_col": {
+        "type": "string",
+        "default": "depth_m"
+      },
+      "depth_top_col": {
+        "type": "string",
+        "default": "depth_top_m"
+      },
+      "depth_bottom_col": {
+        "type": "string",
+        "default": "depth_bottom_m"
+      },
+      "depth_overlap_tolerance_m": {
+        "type": "number",
+        "minimum": 0,
+        "default": 0.01
+      },
+      "time_col": {
+        "type": "string",
+        "default": "sampling_time"
+      },
+      "time_tolerance_hours": {
+        "type": "number",
+        "minimum": 0
+      },
+      "allow_positional_join_confirmed": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [
+    "left_key",
+    "right_key",
+    "join_keys",
+    "n_to_m_policy",
+    "fraction_spec_policy",
+    "fraction_column",
+    "depth_col",
+    "depth_top_col",
+    "depth_bottom_col",
+    "depth_overlap_tolerance_m",
+    "time_col",
+    "time_tolerance_hours",
+    "allow_positional_join_confirmed"
+  ],
+  "runtime": {
+    "engine": "python-uv",
+    "profile": "py312"
+  },
+  "threshold_sources": {},
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "row_order_shuffle_invariant",
+    "no_cartesian_fanout_unapproved",
+    "fraction_conflict_flagged"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "禁止按行序位置合并跨模态表",
+    "禁止在 n:m 未声明聚合策略时静默笛卡尔膨胀"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

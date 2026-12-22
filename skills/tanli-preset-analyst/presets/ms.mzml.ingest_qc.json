@@ -1,0 +1,84 @@
+{
+  "id": "ms.mzml.ingest_qc",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "implemented",
+  "category": "ms",
+  "title_zh": "mzML 1.1.x 纯标准库解析、本地 XSD、TIC/BPC/扫描 QC 与 mzQC 输出",
+  "entry_stage": "mzml_ingest",
+  "accepted_inputs": [
+    {
+      "port": "mzml",
+      "semantic_type": "mzML 1.1.x 文件（未压缩）",
+      "required": true,
+      "description": "质谱 mzML 文件"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "mzqc_json",
+      "format": "json",
+      "description": "mzQC 结构 JSON（已核实 QC accession 或项目命名空间）"
+    },
+    {
+      "name": "scan_summary_csv",
+      "format": "csv",
+      "description": "逐扫描 RT/MS level/TIC/BPC 摘要"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "xsd_validate": {
+        "type": "boolean",
+        "default": true
+      },
+      "recompute_tic": {
+        "type": "boolean",
+        "default": true
+      },
+      "crosscheck_mzr": {
+        "type": "boolean",
+        "default": true
+      },
+      "vendor_raw_decode": {
+        "type": "boolean"
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [
+    "xsd_validate",
+    "recompute_tic",
+    "crosscheck_mzr"
+  ],
+  "runtime": {
+    "engine": "mixed",
+    "profile": "py312+mzr"
+  },
+  "threshold_sources": {},
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "tic_recomputed_from_arrays",
+    "zlib_base64_corruption_rejected",
+    "mzR_crosscheck_scan_count",
+    "xsd_local_validation_or_not_evaluable"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "mzPeak 草案不得作为默认输入格式",
+    "未核实的 QC accession 不得冒用 PSI-MS 编号"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "id": "seq.amplicon.feature_qc",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "implemented",
+  "category": "seq",
+  "title_zh": "QIIME feature-table summarize 与 decontam 评分/审批过滤特征质控",
+  "entry_stage": "feature_table",
+  "accepted_inputs": [
+    {
+      "port": "table",
+      "semantic_type": "FeatureTable[Frequency] .qza（或 TSV/BIOM 导入）",
+      "required": true,
+      "description": "未抽平特征表"
+    },
+    {
+      "port": "metadata",
+      "semantic_type": "含对照角色与可选浓度列的 metadata",
+      "required": false,
+      "description": "样本 metadata"
+    },
+    {
+      "port": "taxonomy",
+      "semantic_type": "FeatureData[Taxonomy] .qza",
+      "required": false,
+      "description": "分类表用于细胞器计数"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "feature_table_summary_qzv",
+      "format": "qzv",
+      "description": "QIIME feature-table summarize 可视化"
+    },
+    {
+      "name": "decontam_scores_qza",
+      "format": "qza",
+      "description": "decontam-identify 分数表（条件生成）"
+    },
+    {
+      "name": "filtered_table_qza",
+      "format": "qza",
+      "description": "经 G2 批准剔除后的新表（未批准/无批准剔除则不产）"
+    },
+    {
+      "name": "feature_qc_report",
+      "format": "json",
+      "description": "库大小/零样本/污染候选/ID 交集报告"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "decontam_method": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "off",
+          "frequency",
+          "prevalence",
+          "combined"
+        ],
+        "default": "auto"
+      },
+      "control_column": {
+        "type": "string",
+        "default": "is_negative_control"
+      },
+      "concentration_column": {
+        "type": "string",
+        "default": "dna_concentration"
+      },
+      "control_indicator": {
+        "type": [
+          "string",
+          "number",
+          "boolean"
+        ],
+        "default": "true"
+      },
+      "remove_feature_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": []
+      },
+      "taxa_filter_organelles": {
+        "type": "boolean",
+        "default": false
+      },
+      "organelle_patterns": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": [
+          "mitochondria",
+          "chloroplast"
+        ]
+      },
+      "generate_taxa_barplot": {
+        "type": "boolean",
+        "default": true
+      },
+      "split_column": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [
+    "decontam_method",
+    "control_column",
+    "concentration_column",
+    "control_indicator",
+    "remove_feature_ids",
+    "taxa_filter_organelles",
+    "organelle_patterns",
+    "generate_taxa_barplot"
+  ],
+  "runtime": {
+    "engine": "qiime2-cli",
+    "profile": "qiime2-2026.10",
+    "qiime_family": "2026.10",
+    "oci_ref": "quay.io/qiime2/qiime2:2026.10@sha256:8a2d14be88c39c22b605ace8aa3abd0adf3564f1c371df7baddbf6783b67188b"
+  },
+  "threshold_sources": {
+    "decontam_scores": "decontam_default_model_no_fixed_threshold_deletion"
+  },
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "summarize_uses_m_metadata_file",
+    "original_qza_unchanged_sha256",
+    "decontam_scores_not_auto_deleted",
+    "no_rarefied_input_for_da"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "decontam-identify 只产分数不可宣称已自动清除污染",
+    "无阴性对照时 prevalence 不得硬跑"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

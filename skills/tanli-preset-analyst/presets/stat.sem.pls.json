@@ -1,0 +1,61 @@
+{
+  "id": "stat.sem.pls",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "planned",
+  "category": "stat",
+  "title_zh": "PLS-SEM 复合模型、HTMT 与 PLSpredict 预测力评估契约",
+  "entry_stage": "planned_preflight",
+  "accepted_inputs": [
+    {
+      "port": "sem_indicator_table",
+      "semantic_type": "SPEC 契约声明输入端口（sem_indicator_table）",
+      "required": true,
+      "description": "详见 SPEC 契约卡片"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "pls_sem_results_json",
+      "format": "json/table",
+      "description": "规划输出端口契约（未实现）"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "spec_note": {
+        "type": "string",
+        "default": "planned_contract_only"
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [],
+  "runtime": {
+    "engine": "r-ext-env",
+    "profile": "planned-external-or-internal-runtime"
+  },
+  "threshold_sources": {},
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "planned_contract_only"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "小样本或探索目的本身不是使用 PLS-SEM 的充分理由；复合权重与共同方法偏差需明示",
+    "本预设当前为 planned 状态，调用 run 必须返回 PRESET_NOT_IMPLEMENTED，不得产出假结果"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

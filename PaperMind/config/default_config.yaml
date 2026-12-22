@@ -1,0 +1,53 @@
+# PaperMind Suite default configuration
+
+project:
+  name: "papermind"
+  output_root: "./outputs"
+  log_level: "INFO"
+
+llm:
+  # Supported providers: kimi | openai | anthropic | deepseek | local | mock
+  provider: "kimi"
+  model: "moonshot-v1-128k"
+  base_url: "https://api.moonshot.cn/v1"
+  # NEVER put a real API key here. Use environment variables instead:
+  #   PAPERMIND_LLM_API_KEY   (universal fallback)
+  #   DEEPSEEK_API_KEY        (provider-specific)
+  #   OPENAI_API_KEY
+  #   KIMI_API_KEY
+  #   ANTHROPIC_API_KEY
+  api_key: ""
+  temperature: 0.3
+  max_tokens: 4096
+  mock: false
+
+embedding:
+  provider: "sentence-transformers"
+  model: "BAAI/bge-m3"
+  mock: false
+
+rag:
+  vector_store: "chroma"
+  persist_directory: "./chroma_db"
+  chunk_size: 1000
+  chunk_overlap: 200
+  top_k: 10
+
+analysis:
+  default_language: "python"  # python | r | auto
+  r:
+    executable: "Rscript"
+    fallback_to_python: true
+    check_packages: true
+  docker:
+    enabled: false
+    image: "papermind/analysis:latest"
+
+workflow:
+  max_rework: 3
+  auto_advance_human_points: false
+  human_point_timeout_hours: 72
+
+capabilities:
+  registry_dir: "./config/capabilities/skills"
+  auto_load: true

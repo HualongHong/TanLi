@@ -1,0 +1,23 @@
+{
+  "connector_id": "source.crossref.works",
+  "kind": "remote_rest",
+  "api_version": "Crossref REST API v1",
+  "base_url": "https://api.crossref.org/works",
+  "allowed_hosts": [
+    "api.crossref.org"
+  ],
+  "pagination_strategy": "cursor",
+  "credential_env_vars": [],
+  "allowed_query_fields": [
+    "query",
+    "query.bibliographic",
+    "filter",
+    "rows",
+    "select"
+  ],
+  "timeout_s": 30,
+  "max_bytes_per_response": 33554432,
+  "redistribution_policy": "Crossref metadata largely open (some abstracts copyrighted by publishers — do not bulk republish abstracts)",
+  "citation": "Crossref REST API https://api.crossref.org/ ; https://doi.org/10.13003/5jchv8 (Crossref documentation site https://www.crossref.org/services/rest-api/)",
+  "notes": "分页用 URL 编码 cursor（message.next-cursor），末页空 items 可返回同 cursor；x-rate-limit-limit / x-rate-limit-interval 动态读取当前速率池。"
+}

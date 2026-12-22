@@ -1,0 +1,197 @@
+{
+  "id": "seq.amplicon.diff_abund",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "implemented",
+  "category": "seq",
+  "title_zh": "QIIME ANCOM-BC2（BH+diff_robust）主方法与 ALDEx2 敏感性共识差异丰度",
+  "entry_stage": "feature_table",
+  "accepted_inputs": [
+    {
+      "port": "table",
+      "semantic_type": "未抽平 FeatureTable[Frequency] .qza",
+      "required": true,
+      "description": "原始整数计数表（拒抽平表）"
+    },
+    {
+      "port": "metadata",
+      "semantic_type": "样本 metadata TSV/CSV",
+      "required": true,
+      "description": "含目标对比列与协变量"
+    },
+    {
+      "port": "taxonomy",
+      "semantic_type": "FeatureData[Taxonomy] .qza",
+      "required": false,
+      "description": "用于 tabulate/da-barplot"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "ancombc2_output_qza",
+      "format": "qza",
+      "description": "FeatureData[ANCOMBC2Output]"
+    },
+    {
+      "name": "diff_abund_report",
+      "format": "json",
+      "description": "目标对比系数切片、diff_robust 与 ALDEx2 共识及 sensitivity_consistency"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "target_contrast": {
+        "type": "object",
+        "required": [
+          "variable"
+        ],
+        "properties": {
+          "variable": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "reference_level": {
+            "type": "string"
+          }
+        }
+      },
+      "fixed_effects_formula": {
+        "type": "string"
+      },
+      "random_effects_formula": {
+        "type": "string"
+      },
+      "model_spec": {
+        "type": [
+          "object",
+          "string"
+        ]
+      },
+      "reference_levels": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "prevalence_cutoff": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.1
+      },
+      "alpha": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 1,
+        "default": 0.05
+      },
+      "p_adjust_method": {
+        "type": "string",
+        "enum": [
+          "BH"
+        ],
+        "default": "BH"
+      },
+      "num_processes": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 4
+      },
+      "structural_zeros": {
+        "type": "boolean",
+        "default": false
+      },
+      "group": {
+        "type": "string"
+      },
+      "asymptotic_cutoff": {
+        "type": "boolean",
+        "default": false
+      },
+      "run_aldex2_sensitivity": {
+        "type": "boolean",
+        "default": true
+      },
+      "aldex_mc_samples": {
+        "type": "integer",
+        "minimum": 16,
+        "default": 128
+      },
+      "aldex_test": {
+        "type": "string",
+        "enum": [
+          "welch",
+          "t"
+        ],
+        "default": "welch"
+      },
+      "deseq2_fallback": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "target_contrast"
+    ]
+  },
+  "certified_parameters": [
+    "target_contrast",
+    "fixed_effects_formula",
+    "random_effects_formula",
+    "model_spec",
+    "reference_levels",
+    "prevalence_cutoff",
+    "alpha",
+    "p_adjust_method",
+    "num_processes",
+    "structural_zeros",
+    "group",
+    "asymptotic_cutoff",
+    "run_aldex2_sensitivity",
+    "aldex_mc_samples",
+    "aldex_test"
+  ],
+  "runtime": {
+    "engine": "mixed",
+    "profile": "qiime2-2026.10+aldex2",
+    "qiime_family": "2026.10",
+    "oci_ref": "quay.io/qiime2/qiime2:2026.10@sha256:8a2d14be88c39c22b605ace8aa3abd0adf3564f1c371df7baddbf6783b67188b"
+  },
+  "threshold_sources": {
+    "p_adjust_method": "fdr_bh_explicit_overrides_plugin_holm",
+    "alpha": "user_preregistered_0.05"
+  },
+  "human_gates": [
+    "G2"
+  ],
+  "postchecks": [
+    "ancombc2_bh_explicit",
+    "diff_robust_slice_preserved",
+    "target_contrast_column_selected_by_name",
+    "no_cross_tool_p_pooling",
+    "rarefied_input_rejected_by_provenance"
+  ],
+  "sensitivity_variants": [
+    {
+      "name": "aldex2_we_ebh_effect_consensus",
+      "tool": "ALDEx2"
+    }
+  ],
+  "forbidden_claims": [
+    "差异丰度是相对份额变化而非绝对细胞量变化（无 load anchor）",
+    "禁止跨方法合并 p 值",
+    "稀疏表默认不上 DESeq2"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

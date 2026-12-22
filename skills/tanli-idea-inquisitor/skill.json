@@ -1,0 +1,56 @@
+{
+  "name": "tanli-idea-inquisitor",
+  "version": "1.0.0",
+  "skill_doc": "SKILL.md",
+  "description": "TanLI（探骊）AI4Science 套件下的学术审稿技能，为论文提供独立、严苛、不泄密的文稿评审，覆盖苏格拉底式审问、文献独创性验证、行文结构审查与语言精准度审查。",
+  "author": "TanLI",
+  "license": "Internal",
+  "language": "zh-CN",
+  "entry": {
+    "system_prompt": "prompts/system-prompt.md",
+    "phases": [
+      {
+        "id": "phase1-socratic",
+        "name": "苏格拉底式审问",
+        "prompt": "prompts/phase1-socratic.md"
+      },
+      {
+        "id": "phase2-literature",
+        "name": "文献独创性验证",
+        "prompt": "prompts/phase2-literature.md"
+      },
+      {
+        "id": "phase3-structure",
+        "name": "行文结构审查",
+        "prompt": "prompts/phase3-structure.md"
+      },
+      {
+        "id": "phase4-language",
+        "name": "语言精准度审查",
+        "prompt": "prompts/phase4-language.md"
+      },
+      {
+        "id": "final-report",
+        "name": "综合评审报告",
+        "prompt": "prompts/final-report.md"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "review_log",
+      "path": "src/review_log.py",
+      "description": "动态评审日志管理模块，支持初始化、追加、读取、压缩与版本对比。"
+    }
+  ],
+  "dependencies": {
+    "python": ">=3.8",
+    "packages": [
+      "openai>=2.0.0",
+      "python-dotenv>=1.0.0",
+      "python-docx>=1.1.0"
+    ]
+  },
+  "usage": "docs/USAGE.md",
+  "privacy_note": "论文内容仅在当前对话上下文中处理，模型不得在外部模拟、归纳或复现论文原文。"
+}

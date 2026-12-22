@@ -1,0 +1,28 @@
+{
+  "connector_id": "source.stac.search",
+  "kind": "remote_rest",
+  "api_version": "STAC API 1.0.0",
+  "base_url": "https://earth-search.aws.element84.com/v1/search",
+  "allowed_hosts": [
+    "earth-search.aws.element84.com",
+    "planetarycomputer.microsoft.com",
+    "stac.dataspace.copernicus.eu",
+    "cmr.earthdata.nasa.gov"
+  ],
+  "pagination_strategy": "stac_next",
+  "credential_env_vars": [],
+  "allowed_query_fields": [
+    "endpoint",
+    "collections",
+    "datetime",
+    "bbox",
+    "limit",
+    "ids",
+    "expand_dates"
+  ],
+  "timeout_s": 30,
+  "max_bytes_per_response": 33554432,
+  "redistribution_policy": "STAC metadata open; underlying raster assets follow collection-specific license (Landsat public domain, Sentinel COPERNICUS, commercial collections restricted)",
+  "citation": "STAC Specification 1.0.0 https://stacspec.org/ ; cite specific collection DOI",
+  "notes": "E84 POST next 实测 method=POST, merge=false, body 游标键名为 next；Planetary Computer datetime 区间需完整 RFC3339；GEE 静态 STAC 在 storage.googleapis.com 无 POST /search。"
+}

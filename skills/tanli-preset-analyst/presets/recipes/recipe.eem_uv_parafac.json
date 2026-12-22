@@ -1,0 +1,26 @@
+{
+  "id": "recipe.eem_uv_parafac",
+  "kind": "recipe",
+  "version": "0.1.0",
+  "title_zh": "UV-Vis 吸收指数与 EEM PARAFAC 组分联合光谱配方",
+  "preset_status": "atomic_implemented_chain",
+  "default_flow": "uv_eem_joint",
+  "steps": [
+    {
+      "id": "s1_uv",
+      "preset_id": "spectra.uvvis.qc_index",
+      "depends_on": [],
+      "bindings": {}
+    },
+    {
+      "id": "s2_eem",
+      "preset_id": "spectra.eem.parafac",
+      "depends_on": [],
+      "bindings": {},
+      "params": {
+        "mode": "fit"
+      }
+    }
+  ],
+  "joint_analysis_note": "在证据包层面并列 UV-Vis SUVA254 与 PARAFAC Fmax/%Fmax 组分相对变化，UV-Vis 组分与 PARAFAC 组分不强行一一对应化学分子。"
+}

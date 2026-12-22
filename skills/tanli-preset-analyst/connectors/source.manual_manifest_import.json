@@ -1,0 +1,20 @@
+{
+  "connector_id": "source.manual_manifest_import",
+  "kind": "local_adapter",
+  "api_version": "local/v1",
+  "base_url": "",
+  "allowed_hosts": [],
+  "pagination_strategy": "none",
+  "credential_env_vars": [],
+  "allowed_query_fields": [
+    "manifest_path",
+    "records",
+    "base_dir",
+    "modality",
+    "classification",
+    "redistribution_policy",
+    "license_spdx"
+  ],
+  "redistribution_policy": "user-declared; hand-typed source_url/DOI marked user_reported_manual_download with api_verified=false",
+  "notes": "用户手填来源清单适配器，绝不冒充 API 验证；支持 expected_sha256 本地校验不一致阻断。"
+}

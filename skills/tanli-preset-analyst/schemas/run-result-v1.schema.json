@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tanli.local/schemas/run-result-v1.schema.json",
+  "title": "RunResult v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "plan_id",
+    "preset_id",
+    "status",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "outputs",
+    "metrics",
+    "diagnostics",
+    "provenance_ref",
+    "result_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "run-result/v1"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "preset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "succeeded",
+        "failed",
+        "blocked_preflight",
+        "rejected_provenance",
+        "timeout",
+        "planned_not_implemented"
+      ]
+    },
+    "started_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "finished_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "exit_code": {
+      "type": "integer"
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "path",
+          "sha256",
+          "size_bytes"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "semantic_type": {
+            "type": "string"
+          },
+          "provenance_dropped_export": {
+            "type": "boolean"
+          },
+          "parent_qza_uuid": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "diagnostics": {
+      "type": "object"
+    },
+    "claim_summary_zh": {
+      "type": "string"
+    },
+    "provenance_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "qiime_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "qza_validation": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "replay_provenance": {
+      "type": "object"
+    },
+    "sensitivity_consistency": {
+      "type": "string",
+      "enum": [
+        "consistent",
+        "direction_consistent_magnitude_varies",
+        "direction_disagrees",
+        "not_tested",
+        "not_applicable"
+      ]
+    },
+    "error": {
+      "type": "object"
+    },
+    "result_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+# TANLI 套件清单：技能成员、版本与各平台发布包白名单的唯一事实来源。
+# build_plugin.py 只把此处显式列出的运行时文件打入发布包，不采用黑名单扫描。
+
+suite:
+  name: tanli
+  name_zh: "TANLI（探骊）学术研究技能套件"
+  version: "0.1.0"
+  author: "TANLI"
+  license: "Internal"
+  language: "zh-CN"
+  python: ">=3.8"
+  skill_prefix: "tanli-"
+  description_zh: "面向学术研究者的 AI 技能套件：tanli-trail-blazer 从数据集探索研究路径，tanli-idea-inquisitor 以顶刊标准审稿，形成开路-审珠闭环。"
+  description_en: "Academic research skill suite: tanli-trail-blazer explores research paths from your dataset; tanli-idea-inquisitor reviews manuscripts to top-journal standards."
+
+members:
+  - name: tanli-trail-blazer
+    path: skills/tanli-trail-blazer
+    version: "1.0.0"
+    status: active
+    include_dirs: [prompts, src]
+    include_files: [SKILL.md, skill.json, README.md, docs/USAGE.md, examples/README.md, examples/demo_health.csv]
+
+  - name: tanli-idea-inquisitor
+    path: skills/tanli-idea-inquisitor
+    version: "1.0.0"
+    status: active
+    include_dirs: [prompts, src]
+    include_files: [SKILL.md, skill.json, README.md, docs/USAGE.md]
+
+  - name: tanli-preset-analyst
+    path: skills/tanli-preset-analyst
+    version: "0.1.0"
+    status: active
+    include_dirs: [prompts, src, presets, schemas, connectors]
+    include_files: [SKILL.md, skill.json, README.md, docs/USAGE.md]
+
+# 独立附属工程：不并入技能发布包，也不因目录整理改变其内部相对路径。
+standalone_projects:
+  - name: PaperMind
+    path: PaperMind
+    packaged: false
+  - name: preset-runner
+    path: preset-runner
+    packaged: false
+
+build:
+  output_dir: dist
+  hosts: [kimi, dsh, trae, workbuddy]
+  max_file_bytes: 5242880

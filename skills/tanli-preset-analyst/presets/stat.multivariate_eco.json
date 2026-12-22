@@ -1,0 +1,72 @@
+{
+  "id": "stat.multivariate_eco",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "planned",
+  "category": "stat",
+  "title_zh": "生态多元 RDA/dbRDA/CCA、条件 PERMANOVA 与 Mantel 替代分析",
+  "entry_stage": "planned_preflight",
+  "accepted_inputs": [
+    {
+      "port": "community_matrix",
+      "semantic_type": "SPEC 契约声明输入端口（community_matrix）",
+      "required": true,
+      "description": "详见 SPEC 契约卡片"
+    },
+    {
+      "port": "environment_table",
+      "semantic_type": "SPEC 契约声明输入端口（environment_table）",
+      "required": true,
+      "description": "详见 SPEC 契约卡片"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "ordination_results_json",
+      "format": "json/table",
+      "description": "规划输出端口契约（未实现）"
+    },
+    {
+      "name": "permutation_tests_csv",
+      "format": "json/table",
+      "description": "规划输出端口契约（未实现）"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "spec_note": {
+        "type": "string",
+        "default": "planned_contract_only"
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [],
+  "runtime": {
+    "engine": "r-ext-env",
+    "profile": "planned-external-or-internal-runtime"
+  },
+  "threshold_sources": {},
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "planned_contract_only"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "Mantel 检验对距离矩阵偏相关功效低且争议大，不作为唯一推断依据",
+    "本预设当前为 planned 状态，调用 run 必须返回 PRESET_NOT_IMPLEMENTED，不得产出假结果"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

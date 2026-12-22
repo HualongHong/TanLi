@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PIP_NO_INPUT: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  plugin-suite:
+    name: Plugin Suite / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install offline test runner
+        run: python -m pip install pytest
+      - name: Test tanli-trail-blazer (offline)
+        working-directory: skills/tanli-trail-blazer
+        run: python -B -m pytest tests -q
+      - name: Test tanli-idea-inquisitor (offline)
+        working-directory: skills/tanli-idea-inquisitor
+        run: python -B -m pytest tests -q
+      - name: Test build and safety scripts
+        run: python -B -m pytest scripts/tests -q
+      - name: Check and build whitelist packages
+        run: |
+          python build_plugin.py --check
+          python build_plugin.py
+      - name: Scan distribution packages and repository hygiene
+        run: |
+          python scripts/check_git_safety.py dist
+          python scripts/check_git_safety.py repo
+      - name: Check whitespace errors in latest commit
+        shell: bash
+        run: |
+          python - <<'PY'
+          import subprocess
+          probe = subprocess.run(["git", "rev-parse", "--verify", "HEAD~1"], capture_output=True)
+          if probe.returncode == 0:
+              subprocess.run(["git", "diff", "--check", "HEAD~1", "HEAD"], check=True)
+          PY

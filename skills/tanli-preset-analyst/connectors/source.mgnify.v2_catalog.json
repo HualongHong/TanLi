@@ -1,0 +1,21 @@
+{
+  "connector_id": "source.mgnify.v2_catalog",
+  "kind": "remote_rest",
+  "api_version": "MGnify API v2 (v1 deprecated 2026-06)",
+  "base_url": "https://www.ebi.ac.uk/metagenomics/api/v2",
+  "allowed_hosts": [
+    "www.ebi.ac.uk"
+  ],
+  "pagination_strategy": "page_count_items",
+  "credential_env_vars": [],
+  "allowed_query_fields": [
+    "resource",
+    "page_size",
+    "params"
+  ],
+  "timeout_s": 45,
+  "max_bytes_per_response": 33554432,
+  "redistribution_policy": "EMBL-EBI MGnify public metadata; cite study accessions and MGnify DOI",
+  "citation": "MGnify https://www.ebi.ac.uk/metagenomics/ ; https://doi.org/10.1093/nar/gkad1003 (verify current NAR entry)",
+  "notes": "v1 已于 2026-06 弃用只服务冻结数据；v2 分页为 page/page_size + {count,items}；features.has_v6_analyses 与 pipeline_versions 区分有无 V6 分析。"
+}

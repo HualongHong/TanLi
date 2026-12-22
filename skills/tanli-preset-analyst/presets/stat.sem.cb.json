@@ -1,0 +1,144 @@
+{
+  "id": "stat.sem.cb",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "implemented",
+  "category": "stat",
+  "title_zh": "lavaan 协方差结构 SEM（ML/MLR/WLSMV、中介 MC CI、测量不变性阶梯与 CLPM/RI-CLPM）",
+  "entry_stage": "sem_data",
+  "accepted_inputs": [
+    {
+      "port": "data_table",
+      "semantic_type": "SEM 观测指标表",
+      "required": true,
+      "description": "潜变量指标或路径观测表"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "sem_results_json",
+      "format": "json",
+      "description": "fitMeasures、收敛/Heywood/正定性、路径与不变性阶梯"
+    },
+    {
+      "name": "sem_parameters_csv",
+      "format": "csv",
+      "description": "估计参数与 CI 表"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "sem_spec": {
+        "type": [
+          "object",
+          "string"
+        ]
+      },
+      "estimator": {
+        "type": "string",
+        "enum": [
+          "ML",
+          "MLR",
+          "WLSMV"
+        ],
+        "default": "MLR"
+      },
+      "missing": {
+        "type": "string",
+        "enum": [
+          "fiml",
+          "listwise",
+          "pairwise"
+        ],
+        "default": "fiml"
+      },
+      "reference_loadings": {
+        "type": "string",
+        "enum": [
+          "std.lv",
+          "first_fixed"
+        ],
+        "default": "std.lv"
+      },
+      "group_column": {
+        "type": "string"
+      },
+      "run_invariance_ladder": {
+        "type": "boolean",
+        "default": false
+      },
+      "competing_specs": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "longitudinal": {
+        "type": "boolean",
+        "default": false
+      },
+      "waves": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "indirect_mc_draws": {
+        "type": "integer",
+        "minimum": 100,
+        "default": 2000
+      },
+      "random_seed": {
+        "type": "integer",
+        "default": 42
+      }
+    },
+    "required": [
+      "sem_spec"
+    ]
+  },
+  "certified_parameters": [
+    "sem_spec",
+    "estimator",
+    "missing",
+    "reference_loadings",
+    "group_column",
+    "run_invariance_ladder",
+    "competing_specs",
+    "longitudinal",
+    "waves",
+    "indirect_mc_draws",
+    "random_seed"
+  ],
+  "runtime": {
+    "engine": "r-ext-env",
+    "profile": "lavaan-r45"
+  },
+  "threshold_sources": {},
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "lavaan_converged_flag",
+    "fit_measures_cfi_rmsea_srmr",
+    "heywood_and_cov_positive_definite_checks",
+    "invariance_delta_cfi_gate",
+    "cross_sectional_claim_not_causal"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "横断面 SEM 不得宣称确定因果机制",
+    "测量不变性未通过不得直接比较潜均值"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

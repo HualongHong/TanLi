@@ -1,0 +1,72 @@
+{
+  "id": "spectra.chemometrics_calibrate",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "planned",
+  "category": "spectra",
+  "title_zh": "光谱化学计量学 PLS 回归/分类嵌套交叉验证校准与波长区间选择",
+  "entry_stage": "planned_preflight",
+  "accepted_inputs": [
+    {
+      "port": "spectra_matrix_table",
+      "semantic_type": "SPEC 契约声明输入端口（spectra_matrix_table）",
+      "required": true,
+      "description": "详见 SPEC 契约卡片"
+    },
+    {
+      "port": "reference_values",
+      "semantic_type": "SPEC 契约声明输入端口（reference_values）",
+      "required": true,
+      "description": "详见 SPEC 契约卡片"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "pls_calibration_model",
+      "format": "json/table",
+      "description": "规划输出端口契约（未实现）"
+    },
+    {
+      "name": "calibration_metrics_json",
+      "format": "json/table",
+      "description": "规划输出端口契约（未实现）"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "spec_note": {
+        "type": "string",
+        "default": "planned_contract_only"
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [],
+  "runtime": {
+    "engine": "python-uv",
+    "profile": "planned-external-or-internal-runtime"
+  },
+  "threshold_sources": {},
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "planned_contract_only"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "光谱预处理与波长选择必须在 CV 训练折内拟合；光谱回归预测高 R² 不证明机理模型",
+    "本预设当前为 planned 状态，调用 run 必须返回 PRESET_NOT_IMPLEMENTED，不得产出假结果"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

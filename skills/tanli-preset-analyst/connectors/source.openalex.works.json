@@ -1,0 +1,25 @@
+{
+  "connector_id": "source.openalex.works",
+  "kind": "remote_rest",
+  "api_version": "OpenAlex REST v2 (api.openalex.org)",
+  "base_url": "https://api.openalex.org/works",
+  "allowed_hosts": [
+    "api.openalex.org"
+  ],
+  "pagination_strategy": "cursor",
+  "credential_env_vars": [
+    "OPENALEX_API_KEY"
+  ],
+  "allowed_query_fields": [
+    "search",
+    "filter",
+    "per_page",
+    "select"
+  ],
+  "timeout_s": 30,
+  "max_bytes_per_response": 33554432,
+  "redistribution_policy": "OpenAlex CC0 metadata (abstracts reconstructed from inverted index may carry publisher terms; check upstream)",
+  "citation": "OpenAlex https://docs.openalex.org/ ; https://doi.org/10.7717/peerj.10876 (OpenAlex? cite Priem et al 2022 Quantitative Science Studies DOI 10.1162/qss_a_00195)",
+  "notes": "无 key $0.10/天按共享 IP、免费 key $1/天（2026-12-16 文档）；X-RateLimit-* credits 与 USD 双组预算头并存；深分页带 key cursor；绝不编造邮箱。",
+  "citation_doi": "10.1162/qss_a_00195"
+}

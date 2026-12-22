@@ -1,0 +1,66 @@
+{
+  "id": "ms.tof.lockmass_adc_qc",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "planned",
+  "category": "ms",
+  "title_zh": "TOF-MS 锁质量校准、ADC vs TDC 计数死时间/饱和与质量精度审计",
+  "entry_stage": "planned_preflight",
+  "accepted_inputs": [
+    {
+      "port": "tof_raw_or_mzml",
+      "semantic_type": "SPEC 契约声明输入端口（tof_raw_or_mzml）",
+      "required": true,
+      "description": "详见 SPEC 契约卡片"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "lockmass_drift_csv",
+      "format": "json/table",
+      "description": "规划输出端口契约（未实现）"
+    },
+    {
+      "name": "saturation_flags_csv",
+      "format": "json/table",
+      "description": "规划输出端口契约（未实现）"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "spec_note": {
+        "type": "string",
+        "default": "planned_contract_only"
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [],
+  "runtime": {
+    "engine": "python-uv",
+    "profile": "planned-external-or-internal-runtime"
+  },
+  "threshold_sources": {},
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "planned_contract_only"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "TDC 高计数饱和伪低质量偏移须显式报告",
+    "本预设当前为 planned 状态，调用 run 必须返回 PRESET_NOT_IMPLEMENTED，不得产出假结果"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

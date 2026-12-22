@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tanli.local/schemas/evidence-bundle-v1.schema.json",
+  "title": "EvidenceBundle v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "bundle_id",
+    "run_id",
+    "preset_id",
+    "generated_at",
+    "plan_sha256",
+    "inputs_sha256",
+    "n_observations",
+    "n_experimental_units",
+    "effects",
+    "assumptions",
+    "stress_tests",
+    "sensitivity_consistency",
+    "claims",
+    "artifacts",
+    "review_outcome",
+    "provenance_ref"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "evidence-bundle/v1"
+    },
+    "bundle_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "preset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "inputs_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "n_observations": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "n_experimental_units": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "assumptions": {
+      "type": "object",
+      "required": [
+        "passed",
+        "failed",
+        "not_evaluable"
+      ],
+      "properties": {
+        "passed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "failed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "not_evaluable": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "stress_tests": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "sensitivity_consistency": {
+      "type": "string",
+      "enum": [
+        "consistent",
+        "direction_consistent_magnitude_varies",
+        "direction_disagrees",
+        "not_tested",
+        "not_applicable"
+      ]
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim_id",
+          "text_zh",
+          "confidence",
+          "claim_type",
+          "evidence_refs",
+          "limitations_zh"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text_zh": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "moderate",
+              "tentative",
+              "downgraded",
+              "exploratory"
+            ]
+          },
+          "claim_type": {
+            "type": "string",
+            "enum": [
+              "descriptive",
+              "associational",
+              "predictive",
+              "causal_design_based",
+              "mechanistic_hypothesis"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limitations_zh": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "review_outcome": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "WARN_HUMAN",
+        "NEEDS_REWORK",
+        "BLOCK",
+        "NOT_REVIEWED"
+      ]
+    },
+    "methods_factual_zh_file": {
+      "type": "string"
+    },
+    "methods_factual_zh_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "provenance_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment_locks": {
+      "type": "object"
+    }
+  }
+}

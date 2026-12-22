@@ -1,0 +1,113 @@
+{
+  "id": "stat.glm",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "implemented",
+  "category": "stat",
+  "title_zh": "GLM 主模型（statsmodels + R glm 核对）+ Firth 分离敏感性与模拟/DHARMa 残差",
+  "entry_stage": "tabular_model_data",
+  "accepted_inputs": [
+    {
+      "port": "data_table",
+      "semantic_type": "模型观测 CSV/TSV/Parquet",
+      "required": true,
+      "description": "含结局、协变量与 ID 的观测表"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "glm_results_json",
+      "format": "json",
+      "description": "系数/CI/自然尺度效应/收敛/VIF/nobs 流程"
+    },
+    {
+      "name": "glm_coefficients_csv",
+      "format": "csv",
+      "description": "系数与多重校正表"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "model_spec": {
+        "type": "object"
+      },
+      "reference_levels": {
+        "type": "object"
+      },
+      "event_level": {
+        "type": "string"
+      },
+      "multiple_testing": {
+        "type": "string",
+        "enum": [
+          "BH",
+          "holm",
+          "none"
+        ],
+        "default": "BH"
+      },
+      "firth_sensitivity": {
+        "type": "boolean",
+        "default": true
+      },
+      "r_crosscheck": {
+        "type": "boolean",
+        "default": true
+      },
+      "dharma_crosscheck": {
+        "type": "boolean",
+        "default": true
+      },
+      "simulation_residual_b": {
+        "type": "integer",
+        "minimum": 20,
+        "default": 100
+      }
+    },
+    "required": [
+      "model_spec"
+    ]
+  },
+  "certified_parameters": [
+    "model_spec",
+    "reference_levels",
+    "event_level",
+    "multiple_testing",
+    "firth_sensitivity",
+    "r_crosscheck",
+    "dharma_crosscheck",
+    "simulation_residual_b"
+  ],
+  "runtime": {
+    "engine": "mixed",
+    "profile": "statsmodels+r_glm_dharma"
+  },
+  "threshold_sources": {},
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "model_nobs_equals_design_rows",
+    "dummy_k_minus_1_columns",
+    "reference_level_applied",
+    "statsmodels_r_glm_coeff_agreement",
+    "firth_finite_under_separation"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "不得把名义分类 cat.codes 当连续斜率",
+    "不得把训练集内 ROC 当泛化性能",
+    "OR 在常见结局下不等同 RR"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

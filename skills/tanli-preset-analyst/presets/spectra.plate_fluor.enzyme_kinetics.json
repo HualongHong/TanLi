@@ -1,0 +1,673 @@
+{
+  "id": "spectra.plate_fluor.enzyme_kinetics",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "implemented",
+  "category": "spectra",
+  "title_zh": "酶标仪荧光动力学土壤酶活初速度线性窗拟合与基质标曲换算",
+  "entry_stage": "plate_fluor_kinetics_table",
+  "accepted_inputs": [
+    {
+      "port": "kinetics_table",
+      "semantic_type": "酶标仪动力学荧光读数表（CSV/TSV/JSON/XLSX/Parquet；长表、时间行×孔列宽表或孔行×时间列矩阵）",
+      "required": true,
+      "description": "每孔随时间变化的荧光强度 RFU 轨迹"
+    },
+    {
+      "port": "well_map",
+      "semantic_type": "微孔板孔位角色与样品配对映射表",
+      "required": true,
+      "description": "列 well_column（默认 well）、well_role_column（默认 well_role）、sample_id_column（默认 sample_id）及可选 pair_id（或 pair_id_column 指定）、replicate、reaction_volume_ul、soil_dry_mass_g、soil_mass_wet_g、moisture_fraction、aliquot_volume_column 指定体积列"
+    },
+    {
+      "port": "standard_curve",
+      "semantic_type": "荧光标记物标准曲线表（浓度与荧光信号）",
+      "required": true,
+      "description": "支持公共标曲或按样品分组的土壤基质匹配标曲"
+    },
+    {
+      "port": "ife_absorbance_table",
+      "semantic_type": "各孔在激发/发射波长处的十进制吸光度表",
+      "required": false,
+      "description": "列名：孔位列（well_column 指定，默认 well）与固定列 a_ex、a_em（对应读数光程下的十进制吸光度且 >=0）"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "enzyme_activity_summary_csv",
+      "format": "csv",
+      "description": "每个 sample_id 一行的样品级技术重复活性汇总（n=1 孔时孔间 SD 为 null）"
+    },
+    {
+      "name": "well_activity_results_csv",
+      "format": "csv",
+      "description": "每个样品孔一行的线性窗斜率、抑制剂背景、η、标曲、体积、干土当量、酶活、CI 与旗标明细"
+    },
+    {
+      "name": "well_window_fits_csv",
+      "format": "csv",
+      "description": "全部参与拟合孔（样品/抑制剂/辅助对照）的线性窗拟合参数与门控诊断指标"
+    },
+    {
+      "name": "sliding_window_diagnostics_csv",
+      "format": "csv",
+      "description": "各孔滑动时间窗斜率平台剖面数据"
+    },
+    {
+      "name": "calibration_report_json",
+      "format": "json",
+      "description": "各分组标曲拟合参数、权重、保留前缀、被剔除高浓度点、R² 与线性范围报告"
+    },
+    {
+      "name": "method_report_json",
+      "format": "json",
+      "description": "公式与量纲说明、参数快照、测定条件、软件版本、排除日志与样品汇总的方法报告"
+    },
+    {
+      "name": "kinetics_fit_diagnostics_png",
+      "format": "png",
+      "description": "样品与抑制剂荧光动力学轨迹、选中拟合窗与滑动斜率平台多面板诊断图"
+    },
+    {
+      "name": "calibration_curve_png",
+      "format": "png",
+      "description": "标曲保留点与被截断高端点分色拟合图"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "input_layout": {
+        "type": "string",
+        "enum": [
+          "long",
+          "wide_time_rows",
+          "wide_time_cols"
+        ],
+        "default": "long"
+      },
+      "well_column": {
+        "type": "string",
+        "minLength": 1,
+        "default": "well"
+      },
+      "time_column": {
+        "type": "string",
+        "minLength": 1,
+        "default": "time"
+      },
+      "signal_column": {
+        "type": "string",
+        "minLength": 1,
+        "default": "fluorescence"
+      },
+      "time_header_prefix": {
+        "type": "string",
+        "default": ""
+      },
+      "input_sheet": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null
+      },
+      "time_unit": {
+        "type": "string",
+        "enum": [
+          "s",
+          "min",
+          "h"
+        ],
+        "default": "min"
+      },
+      "duplicate_time_policy": {
+        "type": "string",
+        "enum": [
+          "error",
+          "mean"
+        ],
+        "default": "error"
+      },
+      "unmapped_kinetics_well_policy": {
+        "type": "string",
+        "enum": [
+          "error",
+          "ignore_with_log"
+        ],
+        "default": "error"
+      },
+      "enzyme_label": {
+        "type": "string",
+        "minLength": 1,
+        "default": "BG"
+      },
+      "fluorophore_label": {
+        "type": "string",
+        "minLength": 1,
+        "default": "4-MU"
+      },
+      "excitation_nm": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 365.0
+      },
+      "emission_nm": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 450.0
+      },
+      "temperature_c": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "default": null
+      },
+      "buffer_ph": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 14,
+        "default": null
+      },
+      "substrate_conc_um": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "exclusiveMinimum": 0,
+        "default": null
+      },
+      "calibration_matrix_mode": {
+        "type": "string",
+        "enum": [
+          "matrix_matched",
+          "external_buffer"
+        ],
+        "default": "matrix_matched"
+      },
+      "require_sample_matched_cal": {
+        "type": "boolean",
+        "default": false
+      },
+      "cal_conc_column": {
+        "type": "string",
+        "minLength": 1,
+        "default": "concentration"
+      },
+      "cal_signal_column": {
+        "type": "string",
+        "minLength": 1,
+        "default": "signal"
+      },
+      "cal_sample_id_column": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null
+      },
+      "cal_conc_unit": {
+        "type": "string",
+        "enum": [
+          "nmol_per_mL",
+          "umol_per_L",
+          "pmol_per_uL",
+          "nmol_per_L",
+          "umol_per_mL"
+        ],
+        "default": "nmol_per_mL"
+      },
+      "cal_weight_mode": {
+        "type": "string",
+        "enum": [
+          "none",
+          "inv_x",
+          "inv_x2"
+        ],
+        "default": "none"
+      },
+      "cal_exclude_zero_point": {
+        "type": "boolean",
+        "default": false
+      },
+      "min_cal_points": {
+        "type": "integer",
+        "minimum": 3,
+        "default": 4
+      },
+      "cal_min_r2": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.99
+      },
+      "cal_auto_prefix": {
+        "type": "boolean",
+        "default": true
+      },
+      "cal_conc_min": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "default": null
+      },
+      "cal_conc_max": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "default": null
+      },
+      "well_role_column": {
+        "type": "string",
+        "minLength": 1,
+        "default": "well_role"
+      },
+      "sample_id_column": {
+        "type": "string",
+        "minLength": 1,
+        "default": "sample_id"
+      },
+      "pair_id_column": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null
+      },
+      "normalization_mode": {
+        "type": "string",
+        "enum": [
+          "dry_soil_mass_per_well",
+          "extract_aliquot"
+        ],
+        "default": "dry_soil_mass_per_well"
+      },
+      "soil_dry_mass_g": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "exclusiveMinimum": 0,
+        "default": null
+      },
+      "soil_mass_wet_g": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "exclusiveMinimum": 0,
+        "default": null
+      },
+      "moisture_fraction": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "default": null
+      },
+      "moisture_basis": {
+        "type": "string",
+        "enum": [
+          "dry_weight",
+          "wet_weight"
+        ],
+        "default": "dry_weight"
+      },
+      "extract_dry_soil_g": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "exclusiveMinimum": 0,
+        "default": null
+      },
+      "extract_soil_mass_wet_g": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "exclusiveMinimum": 0,
+        "default": null
+      },
+      "extract_volume_ml": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "exclusiveMinimum": 0,
+        "default": null
+      },
+      "aliquot_volume_column": {
+        "type": "string",
+        "minLength": 1,
+        "default": "sample_aliquot_ul"
+      },
+      "reaction_volume_ul": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 200.0
+      },
+      "dilution_factor": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1.0
+      },
+      "output_unit": {
+        "type": "string",
+        "enum": [
+          "nmol_per_g_per_min",
+          "umol_per_kg_per_h",
+          "nmol_per_g_per_h",
+          "umol_per_kg_per_min"
+        ],
+        "default": "umol_per_kg_per_h"
+      },
+      "background_mode": {
+        "type": "string",
+        "enum": [
+          "sample_matched_inhibitor",
+          "unsubtracted_only_if_authorized"
+        ],
+        "default": "sample_matched_inhibitor"
+      },
+      "allow_unsubtracted_fallback": {
+        "type": "boolean",
+        "default": false
+      },
+      "background_estimator": {
+        "type": "string",
+        "enum": [
+          "mean",
+          "median"
+        ],
+        "default": "mean"
+      },
+      "inhibition_efficiency": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "exclusiveMinimum": 0,
+        "maximum": 1,
+        "default": null
+      },
+      "inhibition_efficiency_verified": {
+        "type": "boolean",
+        "default": false
+      },
+      "inhibitor_quenching_checked": {
+        "type": "boolean",
+        "default": false
+      },
+      "x_axis_mode": {
+        "type": "string",
+        "enum": [
+          "time",
+          "intensity_change_vs_intensity"
+        ],
+        "default": "time"
+      },
+      "rate_fit_space": {
+        "type": "string",
+        "enum": [
+          "signal",
+          "concentration"
+        ],
+        "default": "signal"
+      },
+      "window_strategy": {
+        "type": "string",
+        "enum": [
+          "initial_preferred_longest",
+          "longest_overall",
+          "manual_fixed"
+        ],
+        "default": "initial_preferred_longest"
+      },
+      "search_t_min": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "default": null
+      },
+      "search_t_max": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "default": null
+      },
+      "min_window_points": {
+        "type": "integer",
+        "minimum": 5,
+        "default": 5
+      },
+      "min_window_duration_min": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "exclusiveMinimum": 0,
+        "default": null
+      },
+      "window_min_r2": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.98
+      },
+      "curvature_alpha": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 1,
+        "default": 0.1
+      },
+      "max_abs_curvature_ratio": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 0.05
+      },
+      "min_durbin_watson": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 4,
+        "default": 0.8
+      },
+      "use_slope_plateau_gate": {
+        "type": "boolean",
+        "default": true
+      },
+      "slope_stability_tol": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 1,
+        "default": 0.15
+      },
+      "span_tie_tolerance_frac": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 0.5,
+        "default": 0.05
+      },
+      "allow_fallback_window": {
+        "type": "boolean",
+        "default": false
+      },
+      "manual_t_start": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "default": null
+      },
+      "manual_t_end": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "default": null
+      },
+      "warn_cal_span_exceeded": {
+        "type": "boolean",
+        "default": true
+      },
+      "alpha": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 1,
+        "default": 0.05
+      },
+      "n_bootstrap": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2000,
+        "default": 200
+      },
+      "random_seed": {
+        "type": "integer",
+        "default": 42
+      },
+      "compute_early_window_sensitivity": {
+        "type": "boolean",
+        "default": true
+      },
+      "max_plot_panels": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 96,
+        "default": 12
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [
+    "input_layout",
+    "well_column",
+    "time_column",
+    "signal_column",
+    "time_header_prefix",
+    "input_sheet",
+    "time_unit",
+    "duplicate_time_policy",
+    "unmapped_kinetics_well_policy",
+    "enzyme_label",
+    "fluorophore_label",
+    "excitation_nm",
+    "emission_nm",
+    "temperature_c",
+    "buffer_ph",
+    "substrate_conc_um",
+    "calibration_matrix_mode",
+    "require_sample_matched_cal",
+    "cal_conc_column",
+    "cal_signal_column",
+    "cal_sample_id_column",
+    "cal_conc_unit",
+    "cal_weight_mode",
+    "cal_exclude_zero_point",
+    "min_cal_points",
+    "cal_min_r2",
+    "cal_auto_prefix",
+    "cal_conc_min",
+    "cal_conc_max",
+    "well_role_column",
+    "sample_id_column",
+    "pair_id_column",
+    "normalization_mode",
+    "soil_dry_mass_g",
+    "soil_mass_wet_g",
+    "moisture_fraction",
+    "moisture_basis",
+    "extract_dry_soil_g",
+    "extract_soil_mass_wet_g",
+    "extract_volume_ml",
+    "aliquot_volume_column",
+    "reaction_volume_ul",
+    "dilution_factor",
+    "output_unit",
+    "background_mode",
+    "allow_unsubtracted_fallback",
+    "background_estimator",
+    "inhibition_efficiency",
+    "inhibition_efficiency_verified",
+    "inhibitor_quenching_checked",
+    "x_axis_mode",
+    "rate_fit_space",
+    "window_strategy",
+    "search_t_min",
+    "search_t_max",
+    "min_window_points",
+    "min_window_duration_min",
+    "window_min_r2",
+    "curvature_alpha",
+    "max_abs_curvature_ratio",
+    "min_durbin_watson",
+    "use_slope_plateau_gate",
+    "slope_stability_tol",
+    "span_tie_tolerance_frac",
+    "allow_fallback_window",
+    "manual_t_start",
+    "manual_t_end",
+    "warn_cal_span_exceeded",
+    "alpha",
+    "n_bootstrap",
+    "random_seed",
+    "compute_early_window_sensitivity",
+    "max_plot_panels"
+  ],
+  "runtime": {
+    "engine": "python-uv",
+    "profile": "py312-formula-registry"
+  },
+  "threshold_sources": {
+    "cal_min_r2_default": "literature:10.3389/fclim.2026.1973949 (R2>=0.99 方案参考)",
+    "window_min_r2": "heuristic",
+    "curvature_alpha": "heuristic",
+    "max_abs_curvature_ratio": "heuristic",
+    "min_durbin_watson": "heuristic",
+    "slope_stability_tol": "heuristic",
+    "early_window_sensitivity_ratio_band": "heuristic (0.67-1.5)"
+  },
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "cal_slope_positive_and_r2_ok",
+    "inhibitor_background_paired_or_explicitly_flagged",
+    "selected_windows_meet_linearity_gates",
+    "negative_or_nonsignificant_or_cal_span_flags_surfaced",
+    "dimensional_roundtrip_identity"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "禁止把本方法测得的潜在胞外酶活性表述为土壤野外原位实际酶促反应速率",
+    "禁止把以荧光强度 F(t) 为横轴的相对变化斜率（relative_fluor_change_slope）乘除标曲斜率换算为酶活速率",
+    "禁止把同一 sample_id 下多个技术重复孔当作独立生物学重复进行组间显著性检验或夸大样本量",
+    "禁止在未独立验证抑制效率 η 时声称已精确消除残余酶活或将该前提标为 PASS",
+    "禁止将负净速率、不显著净速率或无合格线性窗的样品静默截为 0 或伪造 NOT_EVALUABLE 为正常值",
+    "禁止颠倒标曲斜率乘除方向（信号时间斜率换算浓度速率必须除以 b_cal，concentration 拟合空间下已转换浓度后不得重复再除 b_cal）",
+    "禁止在基质匹配标曲已包含基质猝灭的情况下又对样品单独乘内滤校正因子造成双重校正；禁止同时扣除抑制剂背景与底物自发水解背景造成双重扣背景",
+    "禁止为了使底物浓度–速率关系更符合 Michaelis–Menten 模型而人工回挑拟合时间窗；任何手动改窗必须修改参数重新生成 RunPlan 并经批准（plan_sha256 绑定）",
+    "禁止声称化学抑制剂背景在抑制剂本身猝灭荧光团时仍无偏，除非完成加标猝灭检查"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

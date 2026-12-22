@@ -1,0 +1,116 @@
+# ============================================================
+# TANLI 仓库统一忽略规则
+# 默认跟踪：技能源码、提示词、离线测试、合成示例数据、公开文档、构建/检查脚本。
+# 默认排除：密钥、未公开文稿与原始数据、本地开发记录、运行产物、缓存与虚拟环境。
+# 注意：.gitignore 不会自动取消已跟踪文件；安全门禁见 scripts/check_git_safety.py。
+# ============================================================
+
+# ---------- 密钥与本地凭证 ----------
+.env
+.env.*
+*.env
+.envrc
+!.env.example
+!.env.sample
+*.key
+*.pem
+*.p12
+*.pfx
+*.keystore
+/.ssh/
+/secrets/
+
+# ---------- 本地开发记录与私有样例（只留本地，不进 Git）----------
+/dev-docs/
+local-data/*
+!local-data/README.md
+task_issues/
+**/task_issues/
+DEV_LOG.md
+dev_log.md
+HANDOFF.md
+
+# ---------- 日志与运行产物 ----------
+logs/
+outputs/
+*.log
+audit_trail.jsonl
+
+# ---------- 构建与发布产物 ----------
+dist/
+build/
+*.egg-info/
+*.zip
+*.vsix
+*.whl
+
+# ---------- 文稿、版权文件与原始研究数据（合成样例需显式例外）----------
+*.doc
+*.docx
+*.pdf
+*.sav
+*.dta
+*.parquet
+*.csv
+*.tsv
+*.xlsx
+*.xls
+!**/examples/*.csv
+!**/examples/**/*.csv
+!**/examples/*.tsv
+!**/examples/**/*.tsv
+!**/tests/fixtures/*.csv
+!**/tests/fixtures/**/*.csv
+!**/tests/fixtures/*.tsv
+!**/tests/fixtures/**/*.tsv
+
+# 仓库根与 PaperMind 的默认数据/工作流运行目录（锚定，避免误伤源码目录）
+/data/
+/protocol/
+/literature/
+/manuscript/
+/figures/
+/figure_data/
+/chroma_db/
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---------- 虚拟环境 ----------
+.venv/
+venv/
+/env/
+
+# ---------- R ----------
+.Rproj.user
+.Rhistory
+.RData
+.renv/
+renv/library/
+renv.lock
+
+# ---------- Node ----------
+node_modules/
+npm-debug.log*
+
+# ---------- IDE / 系统 ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

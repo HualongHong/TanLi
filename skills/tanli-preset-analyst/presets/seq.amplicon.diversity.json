@@ -1,0 +1,164 @@
+{
+  "id": "seq.amplicon.diversity",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "implemented",
+  "category": "seq",
+  "title_zh": "QIIME 系统发育树/core-metrics-phylogenetic + betadisper + 未抽平多样性分析",
+  "entry_stage": "feature_table_and_tree",
+  "accepted_inputs": [
+    {
+      "port": "table",
+      "semantic_type": "未抽平 FeatureTable[Frequency] .qza",
+      "required": true,
+      "description": "未抽平特征表"
+    },
+    {
+      "port": "representative_sequences",
+      "semantic_type": "FeatureData[Sequence] .qza（de novo 树需要）",
+      "required": false,
+      "description": "代表序列"
+    },
+    {
+      "port": "phylogeny",
+      "semantic_type": "Phylogeny[Rooted] .qza（用户提供时）",
+      "required": false,
+      "description": "有根系统发育树"
+    },
+    {
+      "port": "metadata",
+      "semantic_type": "QIIME metadata（TSV/CSV）",
+      "required": true,
+      "description": "含分组列与去标识 sample-id"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "core_metrics_dir",
+      "format": "qiime_artifact_collection",
+      "description": "core-metrics-phylogenetic 全部 .qza/.qzv"
+    },
+    {
+      "name": "diversity_report_json",
+      "format": "json",
+      "description": "dropped_samples、α/β 组间与离散度混杂核查、未抽平敏感性"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "sampling_depth": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "random_seed": {
+        "type": "integer",
+        "default": 42
+      },
+      "n_jobs": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 4
+      },
+      "permutations": {
+        "type": "integer",
+        "minimum": 9,
+        "default": 99
+      },
+      "metadata_group_column": {
+        "type": "string",
+        "default": "group"
+      },
+      "formula": {
+        "type": "string",
+        "default": "group"
+      },
+      "tree_source": {
+        "type": "string",
+        "enum": [
+          "de_novo_mafft_fasttree",
+          "provided_rooted_tree"
+        ],
+        "default": "de_novo_mafft_fasttree"
+      },
+      "run_alpha_rarefaction": {
+        "type": "boolean",
+        "default": false
+      },
+      "sensitivity_sampling_depth": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "unrarefied_sensitivity": {
+        "type": "boolean",
+        "default": true
+      },
+      "sepp_reference": {
+        "type": "string"
+      },
+      "use_sepp": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "sampling_depth"
+    ]
+  },
+  "certified_parameters": [
+    "sampling_depth",
+    "random_seed",
+    "n_jobs",
+    "permutations",
+    "metadata_group_column",
+    "formula",
+    "tree_source",
+    "run_alpha_rarefaction",
+    "sensitivity_sampling_depth",
+    "unrarefied_sensitivity"
+  ],
+  "runtime": {
+    "engine": "qiime2-cli",
+    "profile": "qiime2-2026.10",
+    "qiime_family": "2026.10",
+    "oci_ref": "quay.io/qiime2/qiime2:2026.10@sha256:8a2d14be88c39c22b605ace8aa3abd0adf3564f1c371df7baddbf6783b67188b"
+  },
+  "threshold_sources": {
+    "sampling_depth": "user_explicit_g2_no_10000_default",
+    "dispersion_check": "vegan_betadisper_permutest"
+  },
+  "human_gates": [
+    "G2"
+  ],
+  "postchecks": [
+    "dropped_samples_explicit_list",
+    "alpha_vector_sample_set_equals_rarefied_table",
+    "shannon_log2_label_and_hill_q1",
+    "betadisper_alongside_permanova",
+    "unrarefied_sensitivity_reported"
+  ],
+  "sensitivity_variants": [
+    {
+      "name": "second_rarefaction_depth",
+      "param": "sensitivity_sampling_depth"
+    },
+    {
+      "name": "unrarefied_braycurtis_shannon",
+      "engine": "qiime diversity alpha/beta"
+    }
+  ],
+  "forbidden_claims": [
+    "禁止将 rarefied_table.qza 用于差异丰度",
+    "禁止把抽平丢弃样本当随机缺失",
+    "加权与不加权 UniFrac 分歧不得挑显著者报告"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

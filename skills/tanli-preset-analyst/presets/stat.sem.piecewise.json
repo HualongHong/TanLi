@@ -1,0 +1,84 @@
+{
+  "id": "stat.sem.piecewise",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "implemented",
+  "category": "stat",
+  "title_zh": "piecewiseSEM 局部方程 Fisher's C / dAIC 与随机效应结构方程",
+  "entry_stage": "piecewise_sem_data",
+  "accepted_inputs": [
+    {
+      "port": "data_table",
+      "semantic_type": "piecewise SEM 观测表",
+      "required": true,
+      "description": "局部方程变量与分组列"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "piecewise_sem_json",
+      "format": "json",
+      "description": "Fisher's C/df/p、dAIC/c 与逐方程系数"
+    },
+    {
+      "name": "piecewise_coefs_csv",
+      "format": "csv",
+      "description": "局部模型路径系数表"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "piecewise_spec": {
+        "type": [
+          "object",
+          "string"
+        ]
+      },
+      "standardize": {
+        "type": "string",
+        "enum": [
+          "scale",
+          "none"
+        ],
+        "default": "scale"
+      }
+    },
+    "required": [
+      "piecewise_spec"
+    ]
+  },
+  "certified_parameters": [
+    "piecewise_spec",
+    "standardize"
+  ],
+  "runtime": {
+    "engine": "r-ext-env",
+    "profile": "piecewisesem-2.3.2"
+  },
+  "threshold_sources": {},
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "dag_acyclic_preflight",
+    "fishers_c_df_p_recorded",
+    "k_zero_saturated_not_testable_flag",
+    "submodel_count_matches"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "k=0 饱和模型不得报告伪造 p=1 拟合通过",
+    "有向环未认证不得静默忽略"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

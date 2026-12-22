@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tanli.local/schemas/dataset-manifest-v1.schema.json",
+  "title": "DatasetManifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "created_at",
+    "files",
+    "files_manifest_sha256",
+    "modality",
+    "classification"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "dataset-manifest/v1"
+    },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modality": {
+      "type": "string",
+      "enum": [
+        "amplicon",
+        "metagenome",
+        "long_read",
+        "qpcr_absolute",
+        "icp_ms",
+        "lc_ms",
+        "gc_ms",
+        "msms",
+        "fticr_ms",
+        "ion_trap_ms",
+        "msi",
+        "uv_vis",
+        "eem",
+        "geo_raster",
+        "geo_stac",
+        "tabular_stats",
+        "public_metadata",
+        "multi_modal"
+      ]
+    },
+    "classification": {
+      "type": "string",
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "sensitive_coordinates",
+        "unpublished"
+      ]
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "sha256",
+          "size_bytes",
+          "role"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "raw",
+              "metadata",
+              "manifest",
+              "reference",
+              "derived",
+              "model",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    "files_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "redistribution_policy": {
+      "type": "string",
+      "enum": [
+        "open",
+        "noncommercial_only",
+        "share_alike",
+        "restricted",
+        "prohibited",
+        "unknown"
+      ]
+    },
+    "license_spdx": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object"
+    }
+  }
+}

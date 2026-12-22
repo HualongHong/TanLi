@@ -1,0 +1,14 @@
+# Idea-Inquisitor Python 依赖
+# 用于测试脚本与日志模块，技能层提示词本身不依赖 Python。
+
+# LLM API 调用
+openai==2.2.0
+
+# 环境变量加载
+python-dotenv==1.0.1
+
+# docx 图表提取
+python-docx==1.1.2
+
+# 测试框架
+pytest==8.3.5

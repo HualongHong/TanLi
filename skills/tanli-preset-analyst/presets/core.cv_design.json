@@ -1,0 +1,137 @@
+{
+  "id": "core.cv_design",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "implemented",
+  "category": "core",
+  "title_zh": "分组/空间块缓冲/时间前推/留研究交叉验证折设计",
+  "entry_stage": "plan",
+  "accepted_inputs": [
+    {
+      "port": "data_table",
+      "semantic_type": "带分组/空间/时间列的数据表",
+      "required": true,
+      "description": "样本表（CSV/TSV/Parquet）"
+    },
+    {
+      "port": "metadata",
+      "semantic_type": "可选元数据表",
+      "required": false,
+      "description": "含分组、坐标与时间信息"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "folds_json",
+      "format": "json",
+      "description": "冻结 folds.json 与折哈希"
+    },
+    {
+      "name": "fold_summary_csv",
+      "format": "csv",
+      "description": "逐折独立单元与类别计数"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "cv_strategy": {
+        "type": "string",
+        "enum": [
+          "group",
+          "random_stratified",
+          "spatial_block",
+          "spatial",
+          "spatial_group",
+          "time_forward",
+          "leave_study_out"
+        ],
+        "default": "group"
+      },
+      "n_splits": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 50,
+        "default": 5
+      },
+      "group_column": {
+        "type": "string",
+        "default": "experimental_unit_id"
+      },
+      "stratify_column": {
+        "type": "string"
+      },
+      "study_column": {
+        "type": "string",
+        "default": "study_id"
+      },
+      "time_column": {
+        "type": "string",
+        "default": "sampling_time"
+      },
+      "x_col": {
+        "type": "string",
+        "default": "x_m"
+      },
+      "y_col": {
+        "type": "string",
+        "default": "y_m"
+      },
+      "buffer_m": {
+        "type": "number",
+        "minimum": 0,
+        "default": 0.0
+      },
+      "time_gap_hours": {
+        "type": "number",
+        "minimum": 0,
+        "default": 0.0
+      },
+      "random_seed": {
+        "type": "integer",
+        "default": 42
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [
+    "cv_strategy",
+    "n_splits",
+    "group_column",
+    "stratify_column",
+    "study_column",
+    "time_column",
+    "x_col",
+    "y_col",
+    "buffer_m",
+    "time_gap_hours",
+    "random_seed"
+  ],
+  "runtime": {
+    "engine": "python-uv",
+    "profile": "py312"
+  },
+  "threshold_sources": {},
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "no_group_across_folds",
+    "spatial_min_distance_ge_buffer",
+    "time_test_after_train_plus_gap"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "禁止把同一实验单元的重复测量随机拆入训练与测试折"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

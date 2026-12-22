@@ -1,0 +1,111 @@
+{
+  "id": "core.ingest_profile",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "implemented",
+  "category": "core",
+  "title_zh": "多格式数据接入画像与删失/方向/污染感知预检",
+  "entry_stage": "preflight",
+  "accepted_inputs": [
+    {
+      "port": "data_file",
+      "semantic_type": "CSV/TSV/JSON/XLSX/Parquet/BIOM/QZA 文件",
+      "required": true,
+      "description": "主数据文件"
+    },
+    {
+      "port": "metadata",
+      "semantic_type": "样本元数据表",
+      "required": false,
+      "description": "可选元数据表用于 ID 交集"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "profile_json",
+      "format": "json",
+      "description": "结构化画像（删失与缺失分开）"
+    },
+    {
+      "name": "column_profile_csv",
+      "format": "csv",
+      "description": "列级画像表"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "encoding": {
+        "type": "string",
+        "default": "utf-8-sig"
+      },
+      "max_rows_profile": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 50000
+      },
+      "domain": {
+        "type": "string",
+        "enum": [
+          "generic",
+          "amplicon",
+          "metabolomics",
+          "proteomics",
+          "geo",
+          "ecology"
+        ],
+        "default": "generic"
+      },
+      "censoring_policy": {
+        "type": "string",
+        "enum": [
+          "separate_qualifier",
+          "report_only"
+        ],
+        "default": "separate_qualifier"
+      },
+      "sample_id_column": {
+        "type": "string",
+        "default": "sample_id"
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [
+    "encoding",
+    "max_rows_profile",
+    "domain",
+    "censoring_policy",
+    "sample_id_column"
+  ],
+  "runtime": {
+    "engine": "python-uv",
+    "profile": "py312"
+  },
+  "threshold_sources": {
+    "grade_thresholds": "domain_specific_rule_pack_not_legacy_20pct"
+  },
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "censoring_not_counted_as_missing",
+    "no_pearson_on_compositional_counts",
+    "id_intersection_reported"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "禁止把 <LOD 当作 0 或完全缺失",
+    "禁止用全局缺失率 20% 阈值一刀切阻断组学稀疏表"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

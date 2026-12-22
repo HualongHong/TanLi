@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tanli.local/schemas/quality-metric-v1.schema.json",
+  "title": "QualityMetric v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "metric_id",
+    "name",
+    "value",
+    "unit",
+    "status",
+    "threshold_source",
+    "scope"
+  ],
+  "properties": {
+    "metric_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "text_value": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "WARN",
+        "FAIL",
+        "NOT_EVALUABLE"
+      ]
+    },
+    "reason_code": {
+      "type": "string"
+    },
+    "threshold_source": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "manufacturer",
+        "literature",
+        "lab_sop",
+        "heuristic",
+        "user_declared",
+        "not_applicable"
+      ]
+    },
+    "source_citation": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "sample",
+        "feature",
+        "batch",
+        "run",
+        "dataset",
+        "model",
+        "channel"
+      ]
+    },
+    "n": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "details": {
+      "type": "object"
+    }
+  }
+}

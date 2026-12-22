@@ -1,0 +1,32 @@
+{
+  "id": "recipe.public_meta_preflight",
+  "kind": "recipe",
+  "version": "0.1.0",
+  "title_zh": "公共数据渠道发现→元数据快照→本地落区→来源策略治理预检配方",
+  "preset_status": "governance_connectors_chain",
+  "default_flow": "public_preflight",
+  "connectors": [
+    "source.openalex.works",
+    "source.crossref.works",
+    "source.ena.metadata",
+    "source.stac.search"
+  ],
+  "adapters": [
+    "source.local_dropzone",
+    "source.manual_manifest_import"
+  ],
+  "steps": [
+    {
+      "id": "p1_search",
+      "action": "connectors_preflight_then_explicit_online_fetch"
+    },
+    {
+      "id": "p2_snapshot_store",
+      "action": "register_source_snapshot_in_sqlite_cas"
+    },
+    {
+      "id": "p3_policy",
+      "action": "evaluate_redistribution_and_license_policy"
+    }
+  ]
+}

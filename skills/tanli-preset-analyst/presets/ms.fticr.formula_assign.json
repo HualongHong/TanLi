@@ -1,0 +1,66 @@
+{
+  "id": "ms.fticr.formula_assign",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "planned",
+  "category": "ms",
+  "title_zh": "FT-ICR-MS 超高分辨校准、m_p/m_H 质量约定、含卤 DBE 与公式假阳性过滤",
+  "entry_stage": "planned_preflight",
+  "accepted_inputs": [
+    {
+      "port": "fticr_peak_table",
+      "semantic_type": "SPEC 契约声明输入端口（fticr_peak_table）",
+      "required": true,
+      "description": "详见 SPEC 契约卡片"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "formula_candidates_csv",
+      "format": "json/table",
+      "description": "规划输出端口契约（未实现）"
+    },
+    {
+      "name": "ppm_error_distribution_csv",
+      "format": "json/table",
+      "description": "规划输出端口契约（未实现）"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "spec_note": {
+        "type": "string",
+        "default": "planned_contract_only"
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [],
+  "runtime": {
+    "engine": "python-uv",
+    "profile": "planned-external-or-internal-runtime"
+  },
+  "threshold_sources": {},
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "planned_contract_only"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "分子式候选不等于分子结构确定；跨化合物峰强不直接定量",
+    "本预设当前为 planned 状态，调用 run 必须返回 PRESET_NOT_IMPLEMENTED，不得产出假结果"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "id": "ms.icpms.cal_qc",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "implemented",
+  "category": "ms",
+  "title_zh": "ICP-MS 校准/内标/漂移/加标/记忆/删失 Tobit 质控与规则包",
+  "entry_stage": "icpms_sequence_table",
+  "accepted_inputs": [
+    {
+      "port": "sequence_table",
+      "semantic_type": "ICP-MS 长表 CSV/TSV/Parquet",
+      "required": true,
+      "description": "每次进样×元素的响应与标液/加标浓度长表"
+    },
+    {
+      "port": "metadata",
+      "semantic_type": "序列样品级属性（稀释、含水率等）",
+      "required": false,
+      "description": "可选样品属性表"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "calibration_curves_csv",
+      "format": "csv",
+      "description": "逐分析物校准系数与残差"
+    },
+    {
+      "name": "qc_flags_csv",
+      "format": "csv",
+      "description": "ICV/CCV/CCB/IS/ICS/MS/DUP/rinse 检查结果"
+    },
+    {
+      "name": "icpms_qc_summary",
+      "format": "json",
+      "description": "汇总与 Tobit/LOD/2 删失敏感性"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "concentration_unit": {
+        "type": "string",
+        "default": "ug/L"
+      },
+      "rulepack": {
+        "type": "string",
+        "enum": [
+          "lab_sop_synthetic",
+          "EPA6020B_2014"
+        ],
+        "default": "lab_sop_synthetic"
+      },
+      "calibration_order": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 2,
+        "default": 1
+      },
+      "calibration_weighting": {
+        "type": "string",
+        "enum": [
+          "none",
+          "1/x",
+          "1/x2"
+        ],
+        "default": "none"
+      },
+      "censoring_method": {
+        "type": "string",
+        "enum": [
+          "tobit_mle",
+          "drop_lt_report"
+        ],
+        "default": "tobit_mle"
+      },
+      "lod2_sensitivity": {
+        "type": "boolean",
+        "default": true
+      },
+      "moisture_basis": {
+        "type": "string",
+        "enum": [
+          "none",
+          "wet_to_dry"
+        ],
+        "default": "none"
+      },
+      "moisture_column": {
+        "type": "string",
+        "default": "moisture_fraction"
+      },
+      "run_order_column": {
+        "type": "string",
+        "default": "run_order"
+      },
+      "custom_oxygen_msms_mode": {
+        "type": "boolean"
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [
+    "concentration_unit",
+    "rulepack",
+    "calibration_order",
+    "calibration_weighting",
+    "censoring_method",
+    "lod2_sensitivity",
+    "moisture_basis",
+    "moisture_column",
+    "run_order_column"
+  ],
+  "runtime": {
+    "engine": "python-uv",
+    "profile": "py312"
+  },
+  "threshold_sources": {},
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "rulepack_threshold_source_labeled",
+    "tobit_lt_not_treated_as_exact",
+    "not_evaluable_when_run_order_missing"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "未核对官方 PDF 原文的阈值不得标 standard",
+    "无 run_order 不得输出漂移通过结论"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

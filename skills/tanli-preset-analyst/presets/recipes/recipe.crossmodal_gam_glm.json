@@ -1,0 +1,58 @@
+{
+  "id": "recipe.crossmodal_gam_glm",
+  "kind": "recipe",
+  "version": "0.1.0",
+  "title_zh": "跨模态实验单元对齐 + CV 设计 + GAM/GLM/ML 联合分析配方",
+  "preset_status": "atomic_implemented_chain",
+  "default_flow": "crossmodal_stats",
+  "steps": [
+    {
+      "id": "s1_align",
+      "preset_id": "core.crossmodal_align",
+      "depends_on": [],
+      "bindings": {}
+    },
+    {
+      "id": "s2_cv",
+      "preset_id": "core.cv_design",
+      "depends_on": [
+        "s1_align"
+      ],
+      "bindings": {
+        "data_table": "s1_align:aligned_table"
+      }
+    },
+    {
+      "id": "s3_glm",
+      "preset_id": "stat.glm",
+      "depends_on": [
+        "s1_align"
+      ],
+      "bindings": {
+        "data_table": "s1_align:aligned_table"
+      }
+    },
+    {
+      "id": "s4_gam",
+      "preset_id": "stat.gam",
+      "depends_on": [
+        "s1_align"
+      ],
+      "bindings": {
+        "data_table": "s1_align:aligned_table"
+      }
+    },
+    {
+      "id": "s5_ml",
+      "preset_id": "stat.ml",
+      "depends_on": [
+        "s1_align",
+        "s2_cv"
+      ],
+      "bindings": {
+        "data_table": "s1_align:aligned_table",
+        "folds_json": "s2_cv:folds_json"
+      }
+    }
+  ]
+}

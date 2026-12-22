@@ -1,0 +1,66 @@
+{
+  "id": "public.multiomics_crosswalk",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "planned",
+  "category": "public",
+  "title_zh": "公共组学跨库 accession 交叉映射（SRA/ENA/BioSample/MGnify/MetaboLights/PRIDE/MW 键空间）",
+  "entry_stage": "planned_preflight",
+  "accepted_inputs": [
+    {
+      "port": "accession_seed_list",
+      "semantic_type": "SPEC 契约声明输入端口（accession_seed_list）",
+      "required": true,
+      "description": "详见 SPEC 契约卡片"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "crosswalk_edge_table",
+      "format": "json/table",
+      "description": "规划输出端口契约（未实现）"
+    },
+    {
+      "name": "unresolved_accessions_csv",
+      "format": "json/table",
+      "description": "规划输出端口契约（未实现）"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "spec_note": {
+        "type": "string",
+        "default": "planned_contract_only"
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [],
+  "runtime": {
+    "engine": "skill-stdlib",
+    "profile": "planned-external-or-internal-runtime"
+  },
+  "threshold_sources": {},
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "planned_contract_only"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "ST（study）与 PR（project）键空间不得混用；手填来源不得标 API 已验证",
+    "本预设当前为 planned 状态，调用 run 必须返回 PRESET_NOT_IMPLEMENTED，不得产出假结果"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

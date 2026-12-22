@@ -1,0 +1,26 @@
+{
+  "connector_id": "source.ncbi_sra.metadata",
+  "kind": "remote_rest",
+  "api_version": "NCBI E-utilities (esearch/esummary)",
+  "base_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+  "allowed_hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ],
+  "pagination_strategy": "entrez_history",
+  "credential_env_vars": [
+    "NCBI_API_KEY"
+  ],
+  "allowed_query_fields": [
+    "term",
+    "db",
+    "page_size",
+    "max_ids",
+    "email",
+    "max_pages"
+  ],
+  "timeout_s": 30,
+  "max_bytes_per_response": 33554432,
+  "redistribution_policy": "NCBI public metadata (SRA data usage policies and third-party submitter restrictions apply to sequences)",
+  "citation": "NCBI SRA https://www.ncbi.nlm.nih.gov/sra ; E-utilities NBK25497 https://www.ncbi.nlm.nih.gov/books/NBK25497/",
+  "notes": "无 key 3 rps、有 key 10 rps（运行时读取 X-Ratelimit-Limit 动态适配）；不编造邮箱；WebEnv/query_key 全程共享。"
+}

@@ -1,0 +1,196 @@
+{
+  "id": "spectra.eem.parafac",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "implemented",
+  "category": "spectra",
+  "title_zh": "EEM 内滤/散射 mask 加权非负 PARAFAC（多起点、Hungarian 拆半对齐与投影）",
+  "entry_stage": "eem_tensor",
+  "accepted_inputs": [
+    {
+      "port": "eem_tensor",
+      "semantic_type": "含 X(n_samples,n_ex,n_em)、ex_nm、em_nm 的 .npz",
+      "required": true,
+      "description": "荧光激发-发射矩阵张量"
+    },
+    {
+      "port": "absorbance",
+      "semantic_type": "每样品 Ex/Em 吸光度 CSV 或标量 absorbance_scalar",
+      "required": false,
+      "description": "内滤校正吸光度表"
+    },
+    {
+      "port": "model_coefficients",
+      "semantic_type": "mode=project 时的冻结模型 JSON",
+      "required": false,
+      "description": "B(Ex) 与 C(Em) 因子矩阵及预处理参数"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "parafac_model_json",
+      "format": "json",
+      "description": "因子得分 A、光谱载荷 B/C 与拆半 TCC 指标"
+    },
+    {
+      "name": "parafac_scores_csv",
+      "format": "csv",
+      "description": "样本得分与 Fmax/%Fmax"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "mode": {
+        "type": "string",
+        "enum": [
+          "fit",
+          "project"
+        ],
+        "default": "fit"
+      },
+      "n_components": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 12,
+        "default": 3
+      },
+      "maxit": {
+        "type": "integer",
+        "minimum": 10,
+        "default": 150
+      },
+      "ctol": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1e-06
+      },
+      "n_starts": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20,
+        "default": 5
+      },
+      "split_halves_pairs": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 20,
+        "default": 3
+      },
+      "tcc_threshold": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.95
+      },
+      "random_seed": {
+        "type": "integer",
+        "default": 42
+      },
+      "blank_subtract": {
+        "type": "boolean",
+        "default": false
+      },
+      "blank_mean_value": {
+        "type": "number",
+        "default": 0.0
+      },
+      "raman_normalize": {
+        "type": "boolean",
+        "default": false
+      },
+      "raman_area": {
+        "type": "number"
+      },
+      "ife_scale": {
+        "type": "boolean",
+        "default": true
+      },
+      "skip_ife": {
+        "type": "boolean",
+        "default": false
+      },
+      "absorbance_scalar": {
+        "type": "number"
+      },
+      "absorbance_ex_nm_col": {
+        "type": "string",
+        "default": "ex_nm"
+      },
+      "total_absorbance_threshold": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1.5
+      },
+      "scatter_ex_halfwidth_nm": {
+        "type": "number",
+        "minimum": 0,
+        "default": 10.0
+      },
+      "scatter_em_halfwidth_nm": {
+        "type": "number",
+        "minimum": 0,
+        "default": 12.0
+      },
+      "model_json_path": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [
+    "mode",
+    "n_components",
+    "maxit",
+    "ctol",
+    "n_starts",
+    "split_halves_pairs",
+    "tcc_threshold",
+    "random_seed",
+    "blank_subtract",
+    "blank_mean_value",
+    "raman_normalize",
+    "raman_area",
+    "ife_scale",
+    "skip_ife",
+    "absorbance_scalar",
+    "absorbance_ex_nm_col",
+    "total_absorbance_threshold",
+    "scatter_ex_halfwidth_nm",
+    "scatter_em_halfwidth_nm",
+    "model_json_path"
+  ],
+  "runtime": {
+    "engine": "python-uv",
+    "profile": "py312-numpy-scipy"
+  },
+  "threshold_sources": {
+    "total_absorbance_1_5": "kothawala_2013_literature_heuristic",
+    "tcc_threshold": "0.95_heuristic_not_identity_proof"
+  },
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "blank_before_raman_before_ife_order",
+    "scatter_mask_w0_not_zero_fill",
+    "weighted_nnls_nonnegative_cp_als",
+    "split_half_hungarian_tcc_ex_em_separate",
+    "project_freezes_b_c_column_order"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "散射 mask 处禁止填 0 当观测",
+    "相似性 TCC 高不等于已确定化学结构身份"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

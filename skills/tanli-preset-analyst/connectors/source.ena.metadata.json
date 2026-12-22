@@ -1,0 +1,22 @@
+{
+  "connector_id": "source.ena.metadata",
+  "kind": "remote_rest",
+  "api_version": "ENA Portal API (2026)",
+  "base_url": "https://www.ebi.ac.uk/ena/portal/api/search",
+  "allowed_hosts": [
+    "www.ebi.ac.uk"
+  ],
+  "pagination_strategy": "limit_full",
+  "credential_env_vars": [],
+  "allowed_query_fields": [
+    "result",
+    "query",
+    "fields",
+    "limit"
+  ],
+  "timeout_s": 45,
+  "max_bytes_per_response": 33554432,
+  "redistribution_policy": "EMBL-EBI ENA open metadata (check specific project embargo/consortium terms)",
+  "citation": "ENA https://www.ebi.ac.uk/ena/browser/ ; DOI 10.1093/nar/gkae1087 (cite current NAR database issue)",
+  "notes": "limit=0 在 ENA Portal API 表示不限制返回条数；命中显式 limit 边界时标记 partial_truncated。"
+}

@@ -1,0 +1,62 @@
+# 本文件在 PaperMind/ 内作为独立子工程规则；根目录另有全仓库统一规则。
+
+# Python 构建与缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+/build/
+/dist/
+/eggs/
+/.eggs/
+/lib/
+/lib64/
+/parts/
+/sdist/
+/var/
+/wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+*.sqlite3
+chroma_db/
+
+# 虚拟环境
+.venv/
+venv/
+
+# IDE 与系统
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# 密钥模板允许入库，真实凭证只留本地
+.env
+.env.*
+*.env
+!.env.example
+!.env.sample
+*.key
+*.pem
+
+# PaperMind 运行产物（锚定到 PaperMind/，不屏蔽嵌套源码或 fixtures）
+/logs/
+/outputs/
+/shared/
+/protocol/
+/literature/
+/manuscript/
+/figures/
+/figure_data/
+/chroma_db/
+*.log
+audit_trail.jsonl
+examples/**/outputs/
+
+# 本地数据目录；合成示例 CSV 由根 .gitignore 的 examples 例外放行
+/data/

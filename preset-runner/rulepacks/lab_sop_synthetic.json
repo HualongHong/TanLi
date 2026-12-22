@@ -1,0 +1,83 @@
+{
+  "rulepack_id": "lab_sop_synthetic",
+  "title": "合成实验室 SOP 示例规则包（全部阈值标 lab_sop，非监管标准）",
+  "rulepack_source": "lab_sop",
+  "thresholds": {
+    "icv_recovery_pct": {
+      "low": 90.0,
+      "high": 110.0,
+      "source": "lab_sop"
+    },
+    "ccv_recovery_pct": {
+      "low": 90.0,
+      "high": 110.0,
+      "source": "lab_sop"
+    },
+    "ms_recovery_pct": {
+      "low": 70.0,
+      "high": 130.0,
+      "source": "lab_sop"
+    },
+    "msd_recovery_pct": {
+      "low": 70.0,
+      "high": 130.0,
+      "source": "lab_sop"
+    },
+    "ics_recovery_pct": {
+      "low": 80.0,
+      "high": 120.0,
+      "source": "lab_sop"
+    },
+    "dup_rpd_max_pct": {
+      "max": 20.0,
+      "source": "lab_sop"
+    },
+    "ms_msd_rpd_max_pct": {
+      "max": 20.0,
+      "source": "lab_sop"
+    },
+    "cal_min_r_squared": {
+      "min_value": 0.99,
+      "source": "lab_sop"
+    },
+    "is_recovery_low_pct": {
+      "low": 60.0,
+      "high": 125.0,
+      "source": "lab_sop"
+    },
+    "is_sequence_drift_max_pct": {
+      "max": 15.0,
+      "source": "lab_sop"
+    },
+    "ccb_max_concentration": {
+      "max_value": 0.5,
+      "unit_ref": "fixed_sop_limit_unit_in_limit_unit_field_independent_of_input_concentration_unit",
+      "source": "lab_sop",
+      "limit_unit": "ug/L",
+      "note_zh": "本合成 SOP 绝对浓度限值固定在 limit_unit='ug/L'（物理限值不随输入 concentration_unit 改变而变形；与输入浓度统一换算到 mg/L 后比较）。"
+    },
+    "icb_max_concentration": {
+      "max_value": 0.5,
+      "unit_ref": "fixed_sop_limit_unit_in_limit_unit_field_independent_of_input_concentration_unit",
+      "source": "lab_sop",
+      "limit_unit": "ug/L",
+      "note_zh": "本合成 SOP 绝对浓度限值固定在 limit_unit='ug/L'（物理限值不随输入 concentration_unit 改变而变形；与输入浓度统一换算到 mg/L 后比较）。"
+    },
+    "rinse_max_concentration": {
+      "max_value": 0.5,
+      "unit_ref": "fixed_sop_limit_unit_in_limit_unit_field_independent_of_input_concentration_unit",
+      "source": "lab_sop",
+      "limit_unit": "ug/L",
+      "note_zh": "本合成 SOP 绝对浓度限值固定在 limit_unit='ug/L'（物理限值不随输入 concentration_unit 改变而变形；与输入浓度统一换算到 mg/L 后比较）。"
+    },
+    "ccv_interval_max_ordinary_samples": {
+      "max_ordinary_samples_between_ccv": 10,
+      "source": "lab_sop"
+    },
+    "dry_weight_formula": {
+      "formula": "C_mg_L * V_L / (W_kg * S_dry_fraction) 或 moisture_fraction 基准 C/(1-moisture)",
+      "source": "lab_sop"
+    }
+  },
+  "notes_zh": "所有阈值均为 lab_sop 示例阈值，不得当作 EPA 法定限值引用。"
+}

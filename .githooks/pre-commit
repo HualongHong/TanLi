@@ -1,0 +1,12 @@
+#!/bin/sh
+ROOT=$(git rev-parse --show-toplevel) || exit 1
+if command -v python3 >/dev/null 2>&1; then
+    exec python3 "$ROOT/scripts/check_git_safety.py" staged
+elif command -v python >/dev/null 2>&1; then
+    exec python "$ROOT/scripts/check_git_safety.py" staged
+elif command -v py >/dev/null 2>&1; then
+    exec py -3 "$ROOT/scripts/check_git_safety.py" staged
+else
+    echo "未找到 Python 解释器（需要 python3 / python / py -3）" >&2
+    exit 1
+fi

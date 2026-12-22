@@ -1,0 +1,66 @@
+{
+  "id": "public.literature_corpus_mining",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "planned",
+  "category": "public",
+  "title_zh": "公共文献渠道（OpenAlex/Crossref）语料挖掘、DOI 去重与引用雪球合规计划",
+  "entry_stage": "planned_preflight",
+  "accepted_inputs": [
+    {
+      "port": "literature_query_spec",
+      "semantic_type": "SPEC 契约声明输入端口（literature_query_spec）",
+      "required": true,
+      "description": "详见 SPEC 契约卡片"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "literature_corpus_snapshot",
+      "format": "json/table",
+      "description": "规划输出端口契约（未实现）"
+    },
+    {
+      "name": "dedup_report",
+      "format": "json/table",
+      "description": "规划输出端口契约（未实现）"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "spec_note": {
+        "type": "string",
+        "default": "planned_contract_only"
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [],
+  "runtime": {
+    "engine": "skill-stdlib",
+    "profile": "planned-external-or-internal-runtime"
+  },
+  "threshold_sources": {},
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "planned_contract_only"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "付费墙文献不得绕过访问控制；预印本与正式发表版本不得重复计作独立证据",
+    "本预设当前为 planned 状态，调用 run 必须返回 PRESET_NOT_IMPLEMENTED，不得产出假结果"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

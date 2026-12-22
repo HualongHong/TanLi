@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tanli.local/schemas/preset-manifest-v1.schema.json",
+  "title": "PresetManifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "version",
+    "status",
+    "category",
+    "title_zh",
+    "entry_stage",
+    "accepted_inputs",
+    "outputs",
+    "parameters_schema",
+    "certified_parameters",
+    "runtime",
+    "human_gates",
+    "postchecks",
+    "forbidden_claims"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "atomic",
+        "recipe"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "implemented",
+        "planned"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "core",
+        "seq",
+        "ms",
+        "geo",
+        "spectra",
+        "stat",
+        "gov",
+        "public"
+      ]
+    },
+    "title_zh": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entry_stage": {
+      "type": "string"
+    },
+    "accepted_inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "port",
+          "semantic_type",
+          "required"
+        ],
+        "properties": {
+          "port": {
+            "type": "string",
+            "minLength": 1
+          },
+          "semantic_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "format",
+          "description"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "format": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "parameters_schema": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "properties": {
+          "type": "object"
+        },
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": {},
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "enum": {
+          "type": "array"
+        },
+        "default": {}
+      },
+      "additionalProperties": true
+    },
+    "certified_parameters": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "required": [
+        "engine",
+        "profile"
+      ],
+      "properties": {
+        "engine": {
+          "type": "string",
+          "enum": [
+            "skill-stdlib",
+            "python-uv",
+            "qiime2-cli",
+            "r-qiime-env",
+            "r-ext-env",
+            "mixed"
+          ]
+        },
+        "profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qiime_family": {
+          "type": "string"
+        },
+        "oci_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "threshold_sources": {
+      "type": "object"
+    },
+    "human_gates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "G1",
+          "G2",
+          "G3"
+        ]
+      }
+    },
+    "postchecks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sensitivity_variants": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "forbidden_claims": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dag": {
+      "type": "object"
+    }
+  }
+}

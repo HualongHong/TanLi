@@ -1,0 +1,36 @@
+[project]
+name = "tanli-preset-runner"
+version = "0.1.0"
+description = "TANLI preset-analyst heavy runtime plugins (QIIME 2, R, Python scientific stack); runs outside packaged skills"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "scipy>=1.13",
+  "statsmodels>=0.14",
+  "scikit-learn>=1.5",
+  "rasterio>=1.3",
+  "pyarrow>=17.0",
+  "h5py>=3.11",
+  "openpyxl>=3.1",
+  "jsonschema>=4.22",
+  "lxml>=5.2",
+  "matplotlib>=3.8",
+  "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0",
+  "hypothesis>=6.100",
+  "pypdf>=4.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "online_contract: optional live public API read-only smoke tests (excluded from offline goal verification)",
+]

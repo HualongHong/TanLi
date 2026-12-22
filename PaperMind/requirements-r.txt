@@ -1,0 +1,32 @@
+# R package dependencies for PaperMind Suite
+# Install with: R -e "install.packages(readLines('requirements-r.txt'))"
+
+# Core tidyverse / data handling
+tidyverse
+data.table
+
+# Statistical modeling
+stats
+lme4
+survival
+lavaan
+MASS
+pscl
+
+# Visualization
+ggplot2
+cowplot
+patchwork
+RColorBrewer
+viridis
+
+# Reproducibility
+renv
+
+# Utility
+jsonlite
+readr
+readxl
+haven
+knitr
+rmarkdown

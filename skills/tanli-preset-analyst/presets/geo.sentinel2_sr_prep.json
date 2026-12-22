@@ -1,0 +1,121 @@
+{
+  "id": "geo.sentinel2_sr_prep",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "implemented",
+  "category": "geo",
+  "title_zh": "Sentinel-2 SR 元数据 BOA_ADD_OFFSET 缩放与 SCL 掩膜/网格对齐",
+  "entry_stage": "sentinel2_geotiff",
+  "accepted_inputs": [
+    {
+      "port": "bands_dir",
+      "semantic_type": "Sentinel-2 波段 GeoTIFF 目录（B02/B03/B04/B08...）",
+      "required": true,
+      "description": "反射率波段目录"
+    },
+    {
+      "port": "scl_geotiff",
+      "semantic_type": "SCL 场景分类栅格",
+      "required": false,
+      "description": "SCL 文件（也可在目录内 scl.tif）"
+    },
+    {
+      "port": "metadata_json",
+      "semantic_type": "含 processing_baseline / BOA_ADD_OFFSET 的元数据 JSON",
+      "required": false,
+      "description": "产品处理基线元数据"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "s2_prepared_dir",
+      "format": "geotiff_set",
+      "description": "处理后反射率栅格（显式目标网格）"
+    },
+    {
+      "name": "s2_prep_report",
+      "format": "json",
+      "description": "offset/quantification/SCL 掩码与重采样报告"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "scale_state": {
+        "type": "string",
+        "enum": [
+          "dn_requires_scale",
+          "already_scaled"
+        ],
+        "default": "dn_requires_scale"
+      },
+      "quantification_value": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 10000.0
+      },
+      "boa_add_offset": {
+        "type": "number"
+      },
+      "boa_add_offset_per_band": {
+        "type": "object"
+      },
+      "target_crs": {
+        "type": "string"
+      },
+      "target_grid": {
+        "type": "object"
+      },
+      "mask_scl_classes": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        }
+      },
+      "scl_label_inputs": {
+        "type": "object"
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [
+    "scale_state",
+    "quantification_value",
+    "boa_add_offset",
+    "boa_add_offset_per_band",
+    "target_crs",
+    "target_grid",
+    "mask_scl_classes",
+    "scl_label_inputs"
+  ],
+  "runtime": {
+    "engine": "python-uv",
+    "profile": "py312-rasterio"
+  },
+  "threshold_sources": {
+    "boa_offset_rule": "esa_senitinel2_collection1_pb04_plus_metadata_BOA_ADD_OFFSET"
+  },
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "no_uint16_underflow_float_first",
+    "offset_from_metadata_not_year",
+    "scl_integer_codes_and_labels_consistent",
+    "nearest_for_scl_bilinear_for_reflectance"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "不得按采集年份判定是否减 BOA_ADD_OFFSET（Collection-1 重处理含 offset）"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

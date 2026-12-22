@@ -1,0 +1,42 @@
+{
+  "qiime_yaml_url": "https://raw.githubusercontent.com/qiime2/distributions/ed5d059310b881200166fd234d048a4332046ae3/2026.10/qiime2/released/rachis-qiime2-linux-64-conda.yml",
+  "qiime_yaml_fetched_from": "https://fastly.jsdelivr.net/gh/qiime2/distributions@ed5d059310b881200166fd234d048a4332046ae3/2026.10/qiime2/released/rachis-qiime2-linux-64-conda.yml",
+  "qiime_commit": "ed5d059310b881200166fd234d048a4332046ae3",
+  "qiime_yaml_sha256": "6bcf2466c1ecde6669cf00e82511a4d3eae696be058ebf3961a5ca30b7199125",
+  "qiime_yaml_size": 14312,
+  "micromamba_version": "2.10.0",
+  "micromamba_tarball_sha256": "9a97976244929bbae28fb1fae504e74a3e7e6d1932870e3a03321f01b7fbd07b",
+  "micromamba_rc": [
+    "channels:",
+    "  - https://packages.qiime2.org/qiime2/2026.10/qiime2/released",
+    "  - conda-forge",
+    "  - bioconda",
+    "channel_priority: flexible",
+    "repodata_fns:",
+    "  - repodata.json",
+    "pkgs_dirs:",
+    "  - /home/honghl/.cache/tanli-preset-analyst/conda-pkgs",
+    "ssl_verify: true",
+    "always_yes: true",
+    "remote_connect_timeout_secs: 30.0",
+    "remote_read_timeout_secs: 180.0",
+    "remote_max_retries: 5"
+  ],
+  "conda_locks": {
+    "qiime2": {
+      "lock_file": "preset-runner/envs/qiime2-2026.10.lock.json",
+      "package_count": 724
+    },
+    "r45-extra": {
+      "lock_file": "preset-runner/envs/r45-extra.lock.json",
+      "package_count": 390
+    }
+  },
+  "r_env_layout": {
+    "mode": "single",
+    "prefixes": {
+      "r45-extra": "/home/honghl/.local/share/tanli-preset-analyst/envs/r45-extra"
+    }
+  },
+  "uv_lock_sha256": "ff1f4c8e9925e0684314d50c3019de34ef5294cb554b2ebccac05121acfeef37"
+}

@@ -1,0 +1,122 @@
+{
+  "id": "geo.stac_discover_extract",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "implemented",
+  "category": "geo",
+  "title_zh": "本地 STAC Item 集合窗口/点位 GeoTIFF 提取与 CRS 显式转换",
+  "entry_stage": "stac_local_extract",
+  "accepted_inputs": [
+    {
+      "port": "stac_items_json",
+      "semantic_type": "STAC FeatureCollection 或 SourceSnapshot items JSON",
+      "required": true,
+      "description": "本地 STAC Item 集合"
+    },
+    {
+      "port": "aoi_geojson",
+      "semantic_type": "GeoJSON 多边形 AOI",
+      "required": false,
+      "description": "AOI 几何（lon/lat 或显式 crs）"
+    },
+    {
+      "port": "points_csv",
+      "semantic_type": "点位 CSV（含 lon/lat 与 sample_id）",
+      "required": false,
+      "description": "点位坐标表"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "extraction_long_csv",
+      "format": "csv",
+      "description": "每样品×Item 提取长表"
+    },
+    {
+      "name": "stac_extract_summary",
+      "format": "json",
+      "description": "CRS/重采样/有效像元摘要"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "target_crs": {
+        "type": "string"
+      },
+      "asset_key": {
+        "type": "string",
+        "default": "red"
+      },
+      "statistic": {
+        "type": "string",
+        "enum": [
+          "mean",
+          "median",
+          "min",
+          "max",
+          "std",
+          "pixel_count"
+        ],
+        "default": "mean"
+      },
+      "buffer_m": {
+        "type": "number",
+        "minimum": 0,
+        "default": 0.0
+      },
+      "all_touched": {
+        "type": "boolean",
+        "default": false
+      },
+      "allow_remote_curl": {
+        "type": "boolean",
+        "default": false
+      },
+      "point_buffer_or_polygon_stat": {
+        "type": "string",
+        "default": "mean"
+      }
+    },
+    "required": [
+      "target_crs"
+    ]
+  },
+  "certified_parameters": [
+    "target_crs",
+    "asset_key",
+    "statistic",
+    "buffer_m",
+    "all_touched",
+    "allow_remote_curl",
+    "point_buffer_or_polygon_stat"
+  ],
+  "runtime": {
+    "engine": "python-uv",
+    "profile": "py312-rasterio"
+  },
+  "threshold_sources": {},
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "aoi_transformed_to_target_crs",
+    "zero_valid_pixels_not_evaluable",
+    "crs_transform_recorded"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "不得默认下载未批准的远程大资产",
+    "0 有效像元不得输出 0 统计值"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

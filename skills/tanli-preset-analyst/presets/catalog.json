@@ -1,0 +1,472 @@
+{
+  "schema_version": "preset-catalog/v1",
+  "implemented_preset_ids": [
+    "core.ingest_profile",
+    "core.crossmodal_align",
+    "core.cv_design",
+    "seq.amplicon.feature_qc",
+    "seq.amplicon.diversity",
+    "seq.amplicon.diff_abund",
+    "seq.amplicon.raw_qc_denoise",
+    "ms.icpms.cal_qc",
+    "ms.mzml.ingest_qc",
+    "ms.lcms.untargeted_preprocess",
+    "geo.stac_discover_extract",
+    "geo.landsat_c2_sr_prep",
+    "geo.sentinel2_sr_prep",
+    "spectra.uvvis.qc_index",
+    "spectra.eem.parafac",
+    "spectra.plate_fluor.enzyme_kinetics",
+    "stat.glm",
+    "stat.gam",
+    "stat.ml",
+    "stat.sem.cb",
+    "stat.sem.piecewise"
+  ],
+  "presets": [
+    {
+      "id": "core.crossmodal_align",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "core",
+      "title_zh": "跨模态实验单元/ID 显式映射对齐与深度/时间/fraction 冲突检查",
+      "manifest_file": "presets/core.crossmodal_align.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "core.cv_design",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "core",
+      "title_zh": "分组/空间块缓冲/时间前推/留研究交叉验证折设计",
+      "manifest_file": "presets/core.cv_design.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "core.ingest_profile",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "core",
+      "title_zh": "多格式数据接入画像与删失/方向/污染感知预检",
+      "manifest_file": "presets/core.ingest_profile.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "geo.crs_grid_support_audit",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "geo",
+      "title_zh": "空间数据 CRS 基准/轴序（always_xy）/像元支撑尺度与穿透深度审计",
+      "manifest_file": "presets/geo.crs_grid_support_audit.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "geo.gee_plan_and_run",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "geo",
+      "title_zh": "Google Earth Engine 惰性脚本计划、配额预算、导出任务与 GEE STAC 目录预检",
+      "manifest_file": "presets/geo.gee_plan_and_run.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "geo.landsat_c2_sr_prep",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "geo",
+      "title_zh": "Landsat Collection 2 SR/ST 缩放因子与 QA 位掩膜（先掩 fill 后 float 缩放）",
+      "manifest_file": "presets/geo.landsat_c2_sr_prep.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "geo.maup_sensitivity",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "geo",
+      "title_zh": "可变空间单元问题（MAUP）多尺度多区划聚合与空间自相关敏感性",
+      "manifest_file": "presets/geo.maup_sensitivity.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "geo.qgis_model_run",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "geo",
+      "title_zh": "QGIS qgis_process 模型执行器（stdin JSON、--ellipsoid、offscreen 与 provider 检查）",
+      "manifest_file": "presets/geo.qgis_model_run.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "geo.r_spatial_pipeline",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "geo",
+      "title_zh": "R sf/terra/stars 空间流水线与 renv/GDAL/PROJ 外部依赖契约",
+      "manifest_file": "presets/geo.r_spatial_pipeline.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "geo.sentinel2_sr_prep",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "geo",
+      "title_zh": "Sentinel-2 SR 元数据 BOA_ADD_OFFSET 缩放与 SCL 掩膜/网格对齐",
+      "manifest_file": "presets/geo.sentinel2_sr_prep.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "geo.stac_discover_extract",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "geo",
+      "title_zh": "本地 STAC Item 集合窗口/点位 GeoTIFF 提取与 CRS 显式转换",
+      "manifest_file": "presets/geo.stac_discover_extract.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "gov.datalake_lakehouse_plan",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "gov",
+      "title_zh": "Iceberg 湖仓元数据治理、快照过期/孤儿文件清理窗口与分区演进安全计划",
+      "manifest_file": "presets/gov.datalake_lakehouse_plan.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "gov.metadata_isa_mixs",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "gov",
+      "title_zh": "ISA-Tab / MIxS / SensorThings 2.0 元数据规范编译与图连接预检",
+      "manifest_file": "presets/gov.metadata_isa_mixs.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "ms.fticr.formula_assign",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "ms",
+      "title_zh": "FT-ICR-MS 超高分辨校准、m_p/m_H 质量约定、含卤 DBE 与公式假阳性过滤",
+      "manifest_file": "presets/ms.fticr.formula_assign.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "ms.gcms.deconv_ri_qc",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "ms",
+      "title_zh": "GC-MS 解卷积、保留指数（LRI 正烷烃 vs Fiehn FAME）与共洗脱 QC",
+      "manifest_file": "presets/ms.gcms.deconv_ri_qc.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "ms.icpms.cal_qc",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "ms",
+      "title_zh": "ICP-MS 校准/内标/漂移/加标/记忆/删失 Tobit 质控与规则包",
+      "manifest_file": "presets/ms.icpms.cal_qc.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "ms.it.cid_lcmo_annotate",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "ms",
+      "title_zh": "离子阱共振 CID 低质量截止（LMCO 约 28% m/z）条件化碎片注释",
+      "manifest_file": "presets/ms.it.cid_lcmo_annotate.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "ms.lcms.untargeted_preprocess",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "ms",
+      "title_zh": "XCMS 非靶向 LC-MS 峰提取/对齐/分组、group-blind 默认与 QC 漂移敏感性",
+      "manifest_file": "presets/ms.lcms.untargeted_preprocess.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "ms.msi.region_qc",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "ms",
+      "title_zh": "质谱成像 MSI 配准、区域分组与空间自相关鉴别控制",
+      "manifest_file": "presets/ms.msi.region_qc.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "ms.msmms.qc",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "ms",
+      "title_zh": "串联质谱 MSxMS 谱图碎片覆盖、前体纯度与同位素母离子质控",
+      "manifest_file": "presets/ms.msmms.qc.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "ms.mzml.ingest_qc",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "ms",
+      "title_zh": "mzML 1.1.x 纯标准库解析、本地 XSD、TIC/BPC/扫描 QC 与 mzQC 输出",
+      "manifest_file": "presets/ms.mzml.ingest_qc.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "ms.tof.lockmass_adc_qc",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "ms",
+      "title_zh": "TOF-MS 锁质量校准、ADC vs TDC 计数死时间/饱和与质量精度审计",
+      "manifest_file": "presets/ms.tof.lockmass_adc_qc.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "public.literature_corpus_mining",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "public",
+      "title_zh": "公共文献渠道（OpenAlex/Crossref）语料挖掘、DOI 去重与引用雪球合规计划",
+      "manifest_file": "presets/public.literature_corpus_mining.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "public.multiomics_crosswalk",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "public",
+      "title_zh": "公共组学跨库 accession 交叉映射（SRA/ENA/BioSample/MGnify/MetaboLights/PRIDE/MW 键空间）",
+      "manifest_file": "presets/public.multiomics_crosswalk.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "seq.absolute.qmp_calibrate",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "seq",
+      "title_zh": "绝对定量锚定 qPCR/ddPCR 扩增子份额校准（MIQE 2.0）",
+      "manifest_file": "presets/seq.absolute.qmp_calibrate.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "seq.amplicon.diff_abund",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "seq",
+      "title_zh": "QIIME ANCOM-BC2（BH+diff_robust）主方法与 ALDEx2 敏感性共识差异丰度",
+      "manifest_file": "presets/seq.amplicon.diff_abund.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "seq.amplicon.diversity",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "seq",
+      "title_zh": "QIIME 系统发育树/core-metrics-phylogenetic + betadisper + 未抽平多样性分析",
+      "manifest_file": "presets/seq.amplicon.diversity.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "seq.amplicon.feature_qc",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "seq",
+      "title_zh": "QIIME feature-table summarize 与 decontam 评分/审批过滤特征质控",
+      "manifest_file": "presets/seq.amplicon.feature_qc.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "seq.amplicon.raw_qc_denoise",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "seq",
+      "title_zh": "扩增子原始双端 FASTQ QIIME 2 manifest/cutadapt/DADA2 默认去噪与分类链",
+      "manifest_file": "presets/seq.amplicon.raw_qc_denoise.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "seq.amplicon.sepp_insertion",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "seq",
+      "title_zh": "QIIME SEPP 片段插入参考树模式（UniFrac 拓扑敏感性）",
+      "manifest_file": "presets/seq.amplicon.sepp_insertion.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "seq.longread.assemble_polish",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "seq",
+      "title_zh": "三代/混合基因组组装与多轮抛光质控",
+      "manifest_file": "presets/seq.longread.assemble_polish.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "seq.longread.basecall_demux",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "seq",
+      "title_zh": "ONT POD5 Dorado 碱基识别与 barcode 拆分（模型/化学/采样率锁定）",
+      "manifest_file": "presets/seq.longread.basecall_demux.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "seq.longread.hifi_ccs_qc",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "seq",
+      "title_zh": "PacBio 三代 HiFi/CLR 子读长合并与 lima 引物 barcode 质控",
+      "manifest_file": "presets/seq.longread.hifi_ccs_qc.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "seq.metagenome.assembly_mag",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "seq",
+      "title_zh": "宏基因组组装、分箱与 MAG 质量分级（MIMAG）",
+      "manifest_file": "presets/seq.metagenome.assembly_mag.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "seq.metagenome.profile",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "seq",
+      "title_zh": "宏基因组短读长去宿主与物种/功能谱生产契约",
+      "manifest_file": "presets/seq.metagenome.profile.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "spectra.chemometrics_calibrate",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "spectra",
+      "title_zh": "光谱化学计量学 PLS 回归/分类嵌套交叉验证校准与波长区间选择",
+      "manifest_file": "presets/spectra.chemometrics_calibrate.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "spectra.eem.parafac",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "spectra",
+      "title_zh": "EEM 内滤/散射 mask 加权非负 PARAFAC（多起点、Hungarian 拆半对齐与投影）",
+      "manifest_file": "presets/spectra.eem.parafac.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "spectra.plate_fluor.enzyme_kinetics",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "spectra",
+      "title_zh": "酶标仪荧光动力学土壤酶活初速度线性窗拟合与基质标曲换算",
+      "manifest_file": "presets/spectra.plate_fluor.enzyme_kinetics.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "spectra.uvvis.qc_index",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "spectra",
+      "title_zh": "UV-Vis 空白扣除、%T↔A、光程/稀释归一与 decadic SUVA254/斜率/比值",
+      "manifest_file": "presets/spectra.uvvis.qc_index.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "stat.gam",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "stat",
+      "title_zh": "mgcv GAM（REML、choose.k/gam.check、共曲率、模拟残差与偏效应网格）",
+      "manifest_file": "presets/stat.gam.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "stat.glm",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "stat",
+      "title_zh": "GLM 主模型（statsmodels + R glm 核对）+ Firth 分离敏感性与模拟/DHARMa 残差",
+      "manifest_file": "presets/stat.glm.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "stat.ml",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "stat",
+      "title_zh": "防泄漏 Pipeline 折外 ML（REFORMS 机器核查、conformal、AOA 与先验 PPV）",
+      "manifest_file": "presets/stat.ml.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "stat.multivariate_eco",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "stat",
+      "title_zh": "生态多元 RDA/dbRDA/CCA、条件 PERMANOVA 与 Mantel 替代分析",
+      "manifest_file": "presets/stat.multivariate_eco.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "stat.sem.cb",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "stat",
+      "title_zh": "lavaan 协方差结构 SEM（ML/MLR/WLSMV、中介 MC CI、测量不变性阶梯与 CLPM/RI-CLPM）",
+      "manifest_file": "presets/stat.sem.cb.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "stat.sem.piecewise",
+      "kind": "atomic",
+      "status": "implemented",
+      "category": "stat",
+      "title_zh": "piecewiseSEM 局部方程 Fisher's C / dAIC 与随机效应结构方程",
+      "manifest_file": "presets/stat.sem.piecewise.json",
+      "version": "0.1.0"
+    },
+    {
+      "id": "stat.sem.pls",
+      "kind": "atomic",
+      "status": "planned",
+      "category": "stat",
+      "title_zh": "PLS-SEM 复合模型、HTMT 与 PLSpredict 预测力评估契约",
+      "manifest_file": "presets/stat.sem.pls.json",
+      "version": "0.1.0"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe.amplicon_feature_exploration",
+      "file": "presets/recipes/recipe.amplicon_feature_exploration.json"
+    },
+    {
+      "id": "recipe.eem_uv_parafac",
+      "file": "presets/recipes/recipe.eem_uv_parafac.json"
+    },
+    {
+      "id": "recipe.crossmodal_gam_glm",
+      "file": "presets/recipes/recipe.crossmodal_gam_glm.json"
+    },
+    {
+      "id": "recipe.public_meta_preflight",
+      "file": "presets/recipes/recipe.public_meta_preflight.json"
+    }
+  ],
+  "connectors": [
+    "source.stac.search",
+    "source.ena.metadata",
+    "source.mgnify.v2_catalog",
+    "source.ncbi_sra.metadata",
+    "source.openalex.works",
+    "source.crossref.works"
+  ],
+  "local_adapters": [
+    "source.local_dropzone",
+    "source.manual_manifest_import"
+  ]
+}

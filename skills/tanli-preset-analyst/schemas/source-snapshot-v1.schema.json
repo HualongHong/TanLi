@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tanli.local/schemas/source-snapshot-v1.schema.json",
+  "title": "SourceSnapshot v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "source_id",
+    "connector_id",
+    "retrieved_at",
+    "query_canonical_sha256",
+    "request",
+    "pagination",
+    "item_count",
+    "items_sha256",
+    "payload_path",
+    "upstream_health",
+    "partial_truncated",
+    "redistribution_policy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "source-snapshot/v1"
+    },
+    "snapshot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "connector_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retrieved_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "query_canonical_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "request": {
+      "type": "object"
+    },
+    "pagination": {
+      "type": "object",
+      "required": [
+        "strategy",
+        "pages_fetched",
+        "complete"
+      ],
+      "properties": {
+        "strategy": {
+          "type": "string",
+          "enum": [
+            "none",
+            "cursor",
+            "stac_next",
+            "page_count_items",
+            "offset_cap",
+            "entrez_history",
+            "limit_full"
+          ]
+        },
+        "pages_fetched": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "stop_reason": {
+          "type": "string"
+        },
+        "cursor_or_page_debug": {
+          "type": "object"
+        }
+      }
+    },
+    "item_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "duplicate_primary_keys": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "items_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "payload_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "upstream_health": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "degraded",
+        "error",
+        "offline_fixture"
+      ]
+    },
+    "partial_truncated": {
+      "type": "boolean"
+    },
+    "rate_limit_observed": {
+      "type": "object"
+    },
+    "redistribution_policy": {
+      "type": "string"
+    },
+    "citation_or_doi": {
+      "type": "string"
+    }
+  }
+}

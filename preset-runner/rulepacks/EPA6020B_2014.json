@@ -1,0 +1,165 @@
+{
+  "rulepack_id": "EPA6020B_2014",
+  "title": "EPA SW-846 Method 6020B Revision 2 (July 2014) 核对条款规则包 + 明确标注的 SOP 补充项",
+  "rulepack_source": "mixed_standard_and_labeled_lab_sop",
+  "source_pdf_url": "https://www.epa.gov/sites/default/files/2015-12/documents/6020b.pdf",
+  "source_pdf_sha256": "24b95fda53e2cdd29fb09786388397312f79e74e7b8321d71c793876c7200580",
+  "thresholds": {
+    "icv_recovery_pct": {
+      "source": "standard",
+      "standard_id": "EPA SW-846 Method 6020B (Revision 2, July 2014)",
+      "section": "10.5.1",
+      "printed_page_label": "SW-846 Update V 6020B - 20",
+      "pdf_page_index": 20,
+      "verified_quote_en": "The acceptance range is 90-110% of the true value.",
+      "source_pdf_url": "https://www.epa.gov/sites/default/files/2015-12/documents/6020b.pdf",
+      "source_pdf_sha256": "24b95fda53e2cdd29fb09786388397312f79e74e7b8321d71c793876c7200580",
+      "low": 90.0,
+      "high": 110.0
+    },
+    "low_level_readback_pct": {
+      "source": "standard",
+      "standard_id": "EPA SW-846 Method 6020B (Revision 2, July 2014)",
+      "section": "10.5.2",
+      "printed_page_label": "SW-846 Update V 6020B - 20",
+      "pdf_page_index": 20,
+      "verified_quote_en": "the low level standard should quantitate to within 80-120% of the true value.",
+      "source_pdf_url": "https://www.epa.gov/sites/default/files/2015-12/documents/6020b.pdf",
+      "source_pdf_sha256": "24b95fda53e2cdd29fb09786388397312f79e74e7b8321d71c793876c7200580",
+      "low": 80.0,
+      "high": 120.0
+    },
+    "mid_level_readback_pct": {
+      "source": "standard",
+      "standard_id": "EPA SW-846 Method 6020B (Revision 2, July 2014)",
+      "section": "10.5.3",
+      "printed_page_label": "SW-846 Update V 6020B - 20",
+      "pdf_page_index": 20,
+      "verified_quote_en": "the mid- level standard should quantitate to within 90-110%",
+      "source_pdf_url": "https://www.epa.gov/sites/default/files/2015-12/documents/6020b.pdf",
+      "source_pdf_sha256": "24b95fda53e2cdd29fb09786388397312f79e74e7b8321d71c793876c7200580",
+      "low": 90.0,
+      "high": 110.0
+    },
+    "ccv_recovery_pct": {
+      "source": "standard",
+      "standard_id": "EPA SW-846 Method 6020B (Revision 2, July 2014)",
+      "section": "10.5.5",
+      "printed_page_label": "SW-846 Update V 6020B - 20",
+      "pdf_page_index": 20,
+      "verified_quote_en": "the analysis result of the CCV standard must be within ± 10% of its true value",
+      "source_pdf_url": "https://www.epa.gov/sites/default/files/2015-12/documents/6020b.pdf",
+      "source_pdf_sha256": "24b95fda53e2cdd29fb09786388397312f79e74e7b8321d71c793876c7200580",
+      "low": 90.0,
+      "high": 110.0
+    },
+    "cal_min_r_squared": {
+      "source": "standard",
+      "standard_id": "EPA SW-846 Method 6020B (Revision 2, July 2014)",
+      "section": "10.4",
+      "printed_page_label": "SW-846 Update V 6020B - 20",
+      "pdf_page_index": 20,
+      "verified_quote_en": "correlation coefficient (r) should be > 0.995 or the coefficient of determination (r 2) should be > 0.990",
+      "source_pdf_url": "https://www.epa.gov/sites/default/files/2015-12/documents/6020b.pdf",
+      "source_pdf_sha256": "24b95fda53e2cdd29fb09786388397312f79e74e7b8321d71c793876c7200580",
+      "min_value": 0.99
+    },
+    "cal_min_standards_multipoint": {
+      "source": "standard",
+      "standard_id": "EPA SW-846 Method 6020B (Revision 2, July 2014)",
+      "section": "10.4",
+      "printed_page_label": "SW-846 Update V 6020B - 20",
+      "pdf_page_index": 20,
+      "verified_quote_en": "If a multipoint curve is used a minimum of three standards are required",
+      "source_pdf_url": "https://www.epa.gov/sites/default/files/2015-12/documents/6020b.pdf",
+      "source_pdf_sha256": "24b95fda53e2cdd29fb09786388397312f79e74e7b8321d71c793876c7200580",
+      "min_value": 3
+    },
+    "icb_max_fraction_of_lloq": {
+      "source": "standard",
+      "standard_id": "EPA SW-846 Method 6020B (Revision 2, July 2014)",
+      "section": "10.5.4",
+      "printed_page_label": "SW-846 Update V 6020B - 20",
+      "pdf_page_index": 20,
+      "verified_quote_en": "must not contain target analytes above half the LLOQ",
+      "source_pdf_url": "https://www.epa.gov/sites/default/files/2015-12/documents/6020b.pdf",
+      "source_pdf_sha256": "24b95fda53e2cdd29fb09786388397312f79e74e7b8321d71c793876c7200580",
+      "max_fraction_of_lloq": 0.5
+    },
+    "ccb_max_fraction_of_lloq": {
+      "source": "standard",
+      "standard_id": "EPA SW-846 Method 6020B (Revision 2, July 2014)",
+      "section": "10.5.5",
+      "printed_page_label": "SW-846 Update V 6020B - 20",
+      "pdf_page_index": 20,
+      "verified_quote_en": "and the CCB must not contain target analytes above the LLOQ",
+      "source_pdf_url": "https://www.epa.gov/sites/default/files/2015-12/documents/6020b.pdf",
+      "source_pdf_sha256": "24b95fda53e2cdd29fb09786388397312f79e74e7b8321d71c793876c7200580",
+      "max_fraction_of_lloq": 1.0
+    },
+    "ccv_interval_max_ordinary_samples": {
+      "source": "standard",
+      "standard_id": "EPA SW-846 Method 6020B (Revision 2, July 2014)",
+      "section": "10.5.5",
+      "printed_page_label": "SW-846 Update V 6020B - 20",
+      "pdf_page_index": 20,
+      "verified_quote_en": "Verify the ongoing validity of the calibration curve after every 10 samples, and at the end of each analysis batch run",
+      "source_pdf_url": "https://www.epa.gov/sites/default/files/2015-12/documents/6020b.pdf",
+      "source_pdf_sha256": "24b95fda53e2cdd29fb09786388397312f79e74e7b8321d71c793876c7200580",
+      "max_ordinary_samples_between_ccv": 10
+    },
+    "dry_weight_formula": {
+      "source": "standard",
+      "standard_id": "EPA SW-846 Method 6020B (Revision 2, July 2014)",
+      "section": "12.2",
+      "printed_page_label": "SW-846 Update V 6020B - 22",
+      "pdf_page_index": 22,
+      "verified_quote_en": "where: Concentration DW = Concentration on a dry weight basis (mg/kg) C = Digest concentration (mg/L) V = Final volume after sample preparation (L) W =Wet sample mass (kg)",
+      "source_pdf_url": "https://www.epa.gov/sites/default/files/2015-12/documents/6020b.pdf",
+      "source_pdf_sha256": "24b95fda53e2cdd29fb09786388397312f79e74e7b8321d71c793876c7200580",
+      "formula": "C_mg_L * V_L / (W_kg * S_dry_fraction)"
+    },
+    "ms_recovery_pct": {
+      "low": 70.0,
+      "high": 130.0,
+      "source": "lab_sop",
+      "citation_zh": "项目/合成 SOP 补充数值（非 EPA 6020B 强制数字）；EPA 6020B Sec. 11.6 第21页对 rinse 只规定回到方法 LLOQ 或数据质量目标，不设固定百分比限值。"
+    },
+    "msd_recovery_pct": {
+      "low": 70.0,
+      "high": 130.0,
+      "source": "lab_sop",
+      "citation_zh": "项目/合成 SOP 补充数值（非 EPA 6020B 强制数字）；EPA 6020B Sec. 11.6 第21页对 rinse 只规定回到方法 LLOQ 或数据质量目标，不设固定百分比限值。"
+    },
+    "ics_recovery_pct": {
+      "low": 80.0,
+      "high": 120.0,
+      "source": "lab_sop",
+      "citation_zh": "项目/合成 SOP 补充数值（非 EPA 6020B 强制数字）；EPA 6020B Sec. 11.6 第21页对 rinse 只规定回到方法 LLOQ 或数据质量目标，不设固定百分比限值。"
+    },
+    "dup_rpd_max_pct": {
+      "max": 20.0,
+      "source": "lab_sop",
+      "citation_zh": "项目/合成 SOP 补充数值（非 EPA 6020B 强制数字）；EPA 6020B Sec. 11.6 第21页对 rinse 只规定回到方法 LLOQ 或数据质量目标，不设固定百分比限值。"
+    },
+    "ms_msd_rpd_max_pct": {
+      "max": 20.0,
+      "source": "lab_sop",
+      "citation_zh": "项目/合成 SOP 补充数值（非 EPA 6020B 强制数字）；EPA 6020B Sec. 11.6 第21页对 rinse 只规定回到方法 LLOQ 或数据质量目标，不设固定百分比限值。"
+    },
+    "is_recovery_low_pct": {
+      "low": 60.0,
+      "high": 125.0,
+      "source": "lab_sop",
+      "citation_zh": "项目/合成 SOP 补充数值（非 EPA 6020B 强制数字）；EPA 6020B Sec. 11.6 第21页对 rinse 只规定回到方法 LLOQ 或数据质量目标，不设固定百分比限值。"
+    },
+    "is_sequence_drift_max_pct": {
+      "max": 15.0,
+      "source": "lab_sop",
+      "citation_zh": "项目/合成 SOP 补充数值（非 EPA 6020B 强制数字）；EPA 6020B Sec. 11.6 第21页对 rinse 只规定回到方法 LLOQ 或数据质量目标，不设固定百分比限值。"
+    }
+  },
+  "explicitly_not_fixed_standard_numbers": {
+    "rinse_carryover_ratio_pct": "EPA 6020B Sec. 11.6 (PDF/印刷页 21) 仅要求冲洗至方法 LLOQ 或数据质量目标（通常约30秒），未给固定百分比阈值，因此本规则包不设 standard 百分比限值，只报告相对记忆比值并标 NOT_EVALUABLE（判据缺省）。"
+  }
+}

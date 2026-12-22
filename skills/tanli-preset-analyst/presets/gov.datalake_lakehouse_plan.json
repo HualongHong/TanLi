@@ -1,0 +1,66 @@
+{
+  "id": "gov.datalake_lakehouse_plan",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "planned",
+  "category": "gov",
+  "title_zh": "Iceberg 湖仓元数据治理、快照过期/孤儿文件清理窗口与分区演进安全计划",
+  "entry_stage": "planned_preflight",
+  "accepted_inputs": [
+    {
+      "port": "lakehouse_catalog_spec",
+      "semantic_type": "SPEC 契约声明输入端口（lakehouse_catalog_spec）",
+      "required": true,
+      "description": "详见 SPEC 契约卡片"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "iceberg_maintenance_plan",
+      "format": "json/table",
+      "description": "规划输出端口契约（未实现）"
+    },
+    {
+      "name": "safety_guardrails_json",
+      "format": "json/table",
+      "description": "规划输出端口契约（未实现）"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "spec_note": {
+        "type": "string",
+        "default": "planned_contract_only"
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [],
+  "runtime": {
+    "engine": "python-uv",
+    "profile": "planned-external-or-internal-runtime"
+  },
+  "threshold_sources": {},
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "planned_contract_only"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "孤儿文件清理窗口短于在途任务时禁止执行物理删除；路径 authority 校验不可关闭",
+    "本预设当前为 planned 状态，调用 run 必须返回 PRESET_NOT_IMPLEMENTED，不得产出假结果"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

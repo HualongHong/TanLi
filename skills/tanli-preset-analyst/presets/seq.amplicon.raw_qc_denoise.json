@@ -1,0 +1,299 @@
+{
+  "id": "seq.amplicon.raw_qc_denoise",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "implemented",
+  "category": "seq",
+  "title_zh": "扩增子原始双端 FASTQ QIIME 2 manifest/cutadapt/DADA2 默认去噪与分类链",
+  "entry_stage": "raw_fastq",
+  "accepted_inputs": [
+    {
+      "port": "fastq_dir",
+      "semantic_type": "SampleData[PairedEndSequencesWithQuality] 原始 gz FASTQ 目录",
+      "required": true,
+      "description": "双端 .fastq.gz 文件目录"
+    },
+    {
+      "port": "pairing_manifest",
+      "semantic_type": "上游 MANIFEST 或配对 CSV（sample_id,forward,reverse）",
+      "required": false,
+      "description": "显式 R1/R2 配对表（优先级高于文件名推断）"
+    },
+    {
+      "port": "metadata",
+      "semantic_type": "QIIME 样本 metadata TSV/CSV",
+      "required": false,
+      "description": "分类可视化 metadata"
+    },
+    {
+      "port": "reference_fasta",
+      "semantic_type": "参考序列 FASTA（vsearch 模式或本地训练）",
+      "required": false,
+      "description": "vsearch_consensus/train_local_nb 参考"
+    },
+    {
+      "port": "reference_taxonomy",
+      "semantic_type": "参考 taxonomy（vsearch/train_local_nb）",
+      "required": false,
+      "description": "参考注释"
+    },
+    {
+      "port": "classifier_qza",
+      "semantic_type": "用户提供的已验签分类器 .qza",
+      "required": false,
+      "description": "覆盖默认外部 SILVA 分类器路径"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "table_qza",
+      "format": "qza",
+      "description": "FeatureTable[Frequency] 未抽平 ASV 表"
+    },
+    {
+      "name": "representative_sequences_qza",
+      "format": "qza",
+      "description": "FeatureData[Sequence]"
+    },
+    {
+      "name": "denoising_stats_qza",
+      "format": "qza",
+      "description": "SampleData[DADA2Stats]"
+    },
+    {
+      "name": "taxonomy_qza",
+      "format": "qza",
+      "description": "FeatureData[Taxonomy]（run_taxonomy=true 时）"
+    },
+    {
+      "name": "summary_json",
+      "format": "json",
+      "description": "保留率单调校验、0 保留样本与基准对照"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "primer_mode": {
+        "type": "string",
+        "enum": [
+          "cutadapt_primers",
+          "primers_already_removed"
+        ],
+        "default": "cutadapt_primers"
+      },
+      "primer_preset": {
+        "type": "string",
+        "enum": [
+          "SILVA_515F_806R"
+        ]
+      },
+      "front_f": {
+        "type": "string"
+      },
+      "front_r": {
+        "type": "string"
+      },
+      "times": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1
+      },
+      "cutadapt_error_rate": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 0.5,
+        "default": 0.1
+      },
+      "cutadapt_minimum_length": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 50
+      },
+      "cutadapt_pair_filter": {
+        "type": "string",
+        "enum": [
+          "any",
+          "both",
+          "first"
+        ],
+        "default": "any"
+      },
+      "discard_untrimmed": {
+        "type": "boolean",
+        "default": true
+      },
+      "cutadapt_cores": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 24,
+        "default": 4
+      },
+      "trunc_len_f": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0
+      },
+      "trunc_len_r": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0
+      },
+      "trim_left_f": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0
+      },
+      "trim_left_r": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0
+      },
+      "max_ee_f": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 2.0
+      },
+      "max_ee_r": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 2.0
+      },
+      "trunc_q": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 2
+      },
+      "min_overlap": {
+        "type": "integer",
+        "minimum": 4,
+        "default": 12
+      },
+      "chimera_method": {
+        "type": "string",
+        "enum": [
+          "consensus",
+          "pooled",
+          "none"
+        ],
+        "default": "consensus"
+      },
+      "pooling_method": {
+        "type": "string",
+        "enum": [
+          "independent",
+          "pseudo"
+        ],
+        "default": "independent"
+      },
+      "n_threads": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 24,
+        "default": 4
+      },
+      "run_taxonomy": {
+        "type": "boolean",
+        "default": true
+      },
+      "classifier_mode": {
+        "type": "string",
+        "enum": [
+          "pretrained_sklearn",
+          "vsearch_consensus",
+          "train_local_nb"
+        ],
+        "default": "pretrained_sklearn"
+      },
+      "classifier_qza_path": {
+        "type": "string"
+      },
+      "test_reference": {
+        "type": "boolean",
+        "default": false
+      },
+      "import_input_format": {
+        "type": "string",
+        "default": "PairedEndFastqManifestPhred33V2"
+      },
+      "run_taxa_barplot": {
+        "type": "boolean",
+        "default": true
+      },
+      "sepp_insertion": {
+        "type": "boolean"
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [
+    "primer_mode",
+    "primer_preset",
+    "front_f",
+    "front_r",
+    "times",
+    "cutadapt_error_rate",
+    "cutadapt_minimum_length",
+    "cutadapt_pair_filter",
+    "discard_untrimmed",
+    "cutadapt_cores",
+    "trunc_len_f",
+    "trunc_len_r",
+    "trim_left_f",
+    "trim_left_r",
+    "max_ee_f",
+    "max_ee_r",
+    "trunc_q",
+    "min_overlap",
+    "chimera_method",
+    "pooling_method",
+    "n_threads",
+    "run_taxonomy",
+    "classifier_mode",
+    "classifier_qza_path",
+    "test_reference",
+    "import_input_format",
+    "run_taxa_barplot"
+  ],
+  "runtime": {
+    "engine": "qiime2-cli",
+    "profile": "qiime2-2026.10",
+    "qiime_family": "2026.10",
+    "oci_ref": "quay.io/qiime2/qiime2:2026.10@sha256:8a2d14be88c39c22b605ace8aa3abd0adf3564f1c371df7baddbf6783b67188b"
+  },
+  "threshold_sources": {
+    "cutadapt_error_rate": "cutadapt_dada2_default_0.1",
+    "min_overlap": "plugin_min_4_preset_heuristic_12"
+  },
+  "human_gates": [
+    "G1",
+    "G2"
+  ],
+  "postchecks": [
+    "validate_level_max_all_qza",
+    "denoising_counts_monotone_non_increasing",
+    "cutadapt_times_explicit",
+    "primer_prefix_orientation_verified"
+  ],
+  "sensitivity_variants": [
+    {
+      "name": "no_primer_removal_only_if_g2_asserted",
+      "requires": "primers_already_removed+G2"
+    }
+  ],
+  "forbidden_claims": [
+    "微型测试参考训练分类器不得宣称真实分类准确度",
+    "不得把 pickle 反序列化结果当可信输入（默认验签）",
+    "不得把 .qzv 当 action 输入"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

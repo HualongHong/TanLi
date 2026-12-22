@@ -1,0 +1,66 @@
+{
+  "id": "recipe.amplicon_feature_exploration",
+  "kind": "recipe",
+  "version": "0.1.0",
+  "title_zh": "扩增子默认 QIIME 2 原始序列到多样性/差异丰度探索配方",
+  "preset_status": "atomic_implemented_chain",
+  "default_flow": "qiime2-2026.10",
+  "steps": [
+    {
+      "id": "s1_raw",
+      "preset_id": "seq.amplicon.raw_qc_denoise",
+      "depends_on": [],
+      "params": {
+        "primer_preset": "SILVA_515F_806R",
+        "times": 1,
+        "classifier_mode": "pretrained_sklearn"
+      }
+    },
+    {
+      "id": "s2_qc",
+      "preset_id": "seq.amplicon.feature_qc",
+      "depends_on": [
+        "s1_raw"
+      ],
+      "bindings": {
+        "table": "s1_raw:table_qza",
+        "taxonomy": "s1_raw:taxonomy_qza"
+      },
+      "params": {
+        "decontam_method": "auto"
+      }
+    },
+    {
+      "id": "s3_div",
+      "preset_id": "seq.amplicon.diversity",
+      "depends_on": [
+        "s1_raw"
+      ],
+      "bindings": {
+        "table": "s1_raw:table_qza",
+        "representative_sequences": "s1_raw:representative_sequences_qza"
+      },
+      "params": {
+        "sampling_depth": "REQUIRED_EXPLICIT_G2"
+      }
+    },
+    {
+      "id": "s4_da",
+      "preset_id": "seq.amplicon.diff_abund",
+      "depends_on": [
+        "s2_qc"
+      ],
+      "bindings": {
+        "table": "s1_raw:table_qza",
+        "taxonomy": "s1_raw:taxonomy_qza"
+      },
+      "params": {
+        "p_adjust_method": "BH",
+        "target_contrast": "REQUIRED_EXPLICIT_G2"
+      }
+    }
+  ],
+  "forbidden_wiring": [
+    "禁止把 s3_div 的 rarefied_table.qza 连入 s4_da table 端口"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "id": "spectra.uvvis.qc_index",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "implemented",
+  "category": "spectra",
+  "title_zh": "UV-Vis 空白扣除、%T↔A、光程/稀释归一与 decadic SUVA254/斜率/比值",
+  "entry_stage": "uvvis_spectra_table",
+  "accepted_inputs": [
+    {
+      "port": "spectrum_table",
+      "semantic_type": "波长列为首列或指定列的光谱 CSV/TSV/JCAMP-DX",
+      "required": true,
+      "description": "UV-Vis 光谱表"
+    },
+    {
+      "port": "blank_spectrum",
+      "semantic_type": "空白吸收光谱文件",
+      "required": false,
+      "description": "样品-空白映射或统一空白"
+    },
+    {
+      "port": "metadata",
+      "semantic_type": "DOC (mg/L) 或稀释/光程元数据表",
+      "required": false,
+      "description": "DOC 与样品属性"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "uvvis_indices_csv",
+      "format": "csv",
+      "description": "每样品 SUVA254/吸收系数/斜率/比值"
+    },
+    {
+      "name": "uvvis_qc_json",
+      "format": "json",
+      "description": "空白扣除与插值旗标/非有限值质控"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "path_cm": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1.0
+      },
+      "doc_mg_l": {
+        "type": "number"
+      },
+      "doc_column": {
+        "type": "string",
+        "default": "doc_mg_l"
+      },
+      "sample_id_column": {
+        "type": "string",
+        "default": "sample_id"
+      },
+      "value_scale": {
+        "type": "string",
+        "enum": [
+          "absorbance",
+          "percent_transmittance"
+        ],
+        "default": "absorbance"
+      },
+      "wavelength_unit": {
+        "type": "string",
+        "enum": [
+          "nm"
+        ],
+        "default": "nm"
+      },
+      "a254_mode": {
+        "type": "string",
+        "enum": [
+          "exact_or_fail",
+          "linear_interp_with_flag"
+        ],
+        "default": "exact_or_fail"
+      },
+      "dilution_factor": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1.0
+      },
+      "compute_slope_ratio": {
+        "type": "boolean",
+        "default": true
+      },
+      "wavelength_ratios": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [
+    "path_cm",
+    "doc_mg_l",
+    "doc_column",
+    "sample_id_column",
+    "value_scale",
+    "wavelength_unit",
+    "a254_mode",
+    "dilution_factor",
+    "compute_slope_ratio",
+    "wavelength_ratios"
+  ],
+  "runtime": {
+    "engine": "python-uv",
+    "profile": "py312-formula-registry"
+  },
+  "threshold_sources": {
+    "suva254_formula": "iupac_gold_book_08269_decadic_convention"
+  },
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "suva254_decadic_no_2.303",
+    "slope_on_ln_a_fixed_path",
+    "percent_T_zero_blocked",
+    "missing_doc_suva_not_evaluable"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "SUVA254 默认十进制禁止乘 2.303",
+    "T<=0 禁止取对数"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "connector_id": "source.local_dropzone",
+  "kind": "local_adapter",
+  "api_version": "local/v1",
+  "base_url": "",
+  "allowed_hosts": [],
+  "pagination_strategy": "none",
+  "credential_env_vars": [],
+  "allowed_query_fields": [
+    "directory",
+    "modality",
+    "classification",
+    "recursive",
+    "role_map",
+    "redistribution_policy",
+    "license_spdx"
+  ],
+  "redistribution_policy": "local user data; classification defaults to internal; .env files skipped and never hashed/copied",
+  "notes": "本地目录文件清单+SHA-256 快照适配器。"
+}

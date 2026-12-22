@@ -1,0 +1,72 @@
+{
+  "id": "seq.absolute.qmp_calibrate",
+  "kind": "atomic",
+  "version": "0.1.0",
+  "status": "planned",
+  "category": "seq",
+  "title_zh": "绝对定量锚定 qPCR/ddPCR 扩增子份额校准（MIQE 2.0）",
+  "entry_stage": "planned_preflight",
+  "accepted_inputs": [
+    {
+      "port": "load_anchor_csv",
+      "semantic_type": "SPEC 契约声明输入端口（load_anchor_csv）",
+      "required": true,
+      "description": "详见 SPEC 契约卡片"
+    },
+    {
+      "port": "feature_table_qza",
+      "semantic_type": "SPEC 契约声明输入端口（feature_table_qza）",
+      "required": true,
+      "description": "详见 SPEC 契约卡片"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "qpcr_ct_efficiency",
+      "format": "json/table",
+      "description": "规划输出端口契约（未实现）"
+    },
+    {
+      "name": "anchored_counts",
+      "format": "json/table",
+      "description": "规划输出端口契约（未实现）"
+    }
+  ],
+  "parameters_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "spec_note": {
+        "type": "string",
+        "default": "planned_contract_only"
+      }
+    },
+    "required": []
+  },
+  "certified_parameters": [],
+  "runtime": {
+    "engine": "mixed",
+    "profile": "planned-external-or-internal-runtime"
+  },
+  "threshold_sources": {},
+  "human_gates": [
+    "G1"
+  ],
+  "postchecks": [
+    "planned_contract_only"
+  ],
+  "sensitivity_variants": [],
+  "forbidden_claims": [
+    "绝对定量依赖载体/内标提取回收率假设，不得无条件宣称细胞绝对浓度真值",
+    "本预设当前为 planned 状态，调用 run 必须返回 PRESET_NOT_IMPLEMENTED，不得产出假结果"
+  ],
+  "dag": {
+    "steps": [
+      {
+        "id": "step_1_execute",
+        "depends_on": [],
+        "kind": "plugin_step"
+      }
+    ]
+  }
+}

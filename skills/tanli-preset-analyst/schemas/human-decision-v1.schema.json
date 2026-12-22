@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tanli.local/schemas/human-decision-v1.schema.json",
+  "title": "HumanDecision v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "decision_id",
+    "gate",
+    "run_id",
+    "plan_id",
+    "plan_sha256",
+    "decided_at",
+    "actor_type",
+    "choice",
+    "selected_option_id",
+    "rationale_zh",
+    "record_sha256",
+    "prev_record_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "human-decision/v1"
+    },
+    "decision_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gate": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "EVOLVE_CANARY",
+        "EVOLVE_STABLE",
+        "EVOLVE_ROLLBACK"
+      ]
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "decided_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor_type": {
+      "type": "string",
+      "enum": [
+        "human_user",
+        "test_automation_approver"
+      ]
+    },
+    "choice": {
+      "type": "string",
+      "enum": [
+        "approve",
+        "reject",
+        "modify_and_replan",
+        "hold"
+      ]
+    },
+    "selected_option_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision_item_id": {
+      "type": "string"
+    },
+    "rationale_zh": {
+      "type": "string"
+    },
+    "record_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "prev_record_sha256": {
+      "type": "string"
+    }
+  }
+}

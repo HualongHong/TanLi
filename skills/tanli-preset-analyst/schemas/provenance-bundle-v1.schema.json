@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tanli.local/schemas/provenance-bundle-v1.schema.json",
+  "title": "ProvenanceBundle (W3C PROV JSON shaped) v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "prefix",
+    "entity",
+    "activity",
+    "agent",
+    "used",
+    "wasGeneratedBy",
+    "wasDerivedFrom",
+    "wasAttributedTo"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "prov-json-shaped/v1"
+    },
+    "prefix": {
+      "type": "object"
+    },
+    "entity": {
+      "type": "object"
+    },
+    "activity": {
+      "type": "object"
+    },
+    "agent": {
+      "type": "object"
+    },
+    "used": {
+      "type": "object"
+    },
+    "wasGeneratedBy": {
+      "type": "object"
+    },
+    "wasDerivedFrom": {
+      "type": "object"
+    },
+    "wasAttributedTo": {
+      "type": "object"
+    },
+    "qiime_dag_notes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "prov_bundle_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}
