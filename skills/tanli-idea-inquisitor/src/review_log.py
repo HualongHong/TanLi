@@ -49,9 +49,9 @@ class ReviewLog:
 
         content = f"""# Idea-Inquisitor 评审日志
 
-> 论文标识：{self.paper_id}  
-> 论文标题：{paper_title}  
-> 目标期刊：{target_journal}  
+> 论文标识：{self.paper_id}
+> 论文标题：{paper_title}
+> 目标期刊：{target_journal}
 > 创建时间：{self._now()}
 
 ## 元数据

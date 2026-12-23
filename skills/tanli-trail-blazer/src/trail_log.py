@@ -53,9 +53,9 @@ class TrailLog:
         fp_lines = "\n".join(f"- **{k}**: {v}" for k, v in fingerprint.items())
         content = f"""# Trail-Blazer 探索日志
 
-> 数据集标识：{self.dataset_id}  
-> 领域背景：{domain or "未提供"}  
-> 约束条件：{constraints or "无"}  
+> 数据集标识：{self.dataset_id}
+> 领域背景：{domain or "未提供"}
+> 约束条件：{constraints or "无"}
 > 创建时间：{self._now()}
 
 ## 数据指纹

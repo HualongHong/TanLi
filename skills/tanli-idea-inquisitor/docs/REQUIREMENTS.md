@@ -1,7 +1,7 @@
 # Idea-Inquisitor 需求文档
 
-> 版本：V0.1  
-> 状态：初稿  
+> 版本：V0.1
+> 状态：初稿
 > 来源：`INITIAL_SPEC.md`（开发初始设定，留存于本地 `dev-docs/skills/tanli-idea-inquisitor/`，不入库）
 
 ---
