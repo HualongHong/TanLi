@@ -1,0 +1,39 @@
+{
+  "name": "tanli-cycle-runner",
+  "version": "0.1.0",
+  "skill_doc": "SKILL.md",
+  "description": "TANLI（探骊）学术研究技能套件下的流程治理技能：把长短轮交替自动化研究范式固化为周期运行器。cycle config 预注册锁定、round index 唯一事实源、append-only 事件台账（事务提交/哈希链/可恢复）、产物 sha256 一等登记、守门谓词、数据门禁与 blocked 预算、mini/anchor 评审包、计算式审计、process/science 双门禁验收、不可变快照、人类门控默认停止。不做领域分析与外部行动。",
+  "author": "TANLI",
+  "license": "Internal",
+  "language": "zh-CN",
+  "status": "active",
+  "entry": {
+    "system_prompt": "prompts/system-prompt.md",
+    "phases": [
+      {"id": "round-short", "name": "短轮执行（五步记录+产物）", "prompt": "prompts/round-short.md"},
+      {"id": "round-long", "name": "长轮综合（只综合不新开）", "prompt": "prompts/round-long.md"},
+      {"id": "round-replan", "name": "重规划（覆盖/查重/换向）", "prompt": "prompts/round-replan.md"},
+      {"id": "review-mini", "name": "5 轮小休整（评审包先行）", "prompt": "prompts/review-mini.md"},
+      {"id": "review-anchor", "name": "20 轮锚定（覆盖审计+新方向）", "prompt": "prompts/review-anchor.md"},
+      {"id": "gate-cycle", "name": "周期 Gate（双门禁+人类决策）", "prompt": "prompts/gate-cycle.md"}
+    ]
+  },
+  "tools": [
+    {"name": "cycle_config", "path": "src/cycle_config.py", "description": "周期配置加载/校验/锁定 hash/amendment 版本链。"},
+    {"name": "round_index", "path": "src/round_index.py", "description": "轮次索引：每条轮次恰好一条 canonical 记录；缺口/重号/类型序列/过渡轮/双计数器校验。"},
+    {"name": "ledger", "path": "src/ledger.py", "description": "append-only 事件台账：单调 event_id、哈希链、事务批次写、单一写者锁、半行恢复、correction_of/supersedes 更正。"},
+    {"name": "state", "path": "src/state.py", "description": "台账可重建投影；检出手工改写与滞后。"},
+    {"name": "artifacts", "path": "src/artifacts.py", "description": "产物/run manifest 登记（sha256/bytes 重算、受控词表）、脚本 canonical 治理、未登记扫描。"},
+    {"name": "gates", "path": "src/gates.py", "description": "守门谓词 G01-G06（proxy/CI/因果/缺失≠0/阴性保留/外部独立性），结构化字段判定。"},
+    {"name": "data_gates", "path": "src/data_gates.py", "description": "数据门禁状态机：blocked 降级模板、blocked 预算、重启触发。"},
+    {"name": "engine", "path": "src/engine.py", "description": "轮次计划与关闭事务：产物登记+close 同事务；L 轮禁新开；stall 强制反证。"},
+    {"name": "review", "path": "src/review.py", "description": "mini/anchor 评审包：全部数字重算，叙述可回指。"},
+    {"name": "audit", "path": "src/audit.py", "description": "计算式审计：覆盖/对账/精确引用/单一 state hash/硬编码审计静态检出/manifest 重算。"},
+    {"name": "acceptance", "path": "src/acceptance.py", "description": "process gate / science gate 分字段验收，互不背书。"},
+    {"name": "snapshots", "path": "src/snapshots.py", "description": "不可变快照：只增不改，原地修改可检出。"}
+  ],
+  "dependencies": {"python": ">=3.8", "packages": []},
+  "usage": "docs/USAGE.md",
+  "privacy_note": "台账只存工作区内相对路径与哈希；不代行外部行动；人类门控事项仅登记 await 状态。",
+  "related_skills": ["tanli-trail-blazer", "tanli-idea-inquisitor"]
+}

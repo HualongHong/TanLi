@@ -35,6 +35,13 @@ members:
     include_dirs: [prompts, src, presets, schemas, connectors]
     include_files: [SKILL.md, skill.json, README.md, docs/USAGE.md]
 
+  - name: tanli-cycle-runner
+    path: skills/tanli-cycle-runner
+    version: "0.1.0"
+    status: active
+    include_dirs: [prompts, src]
+    include_files: [SKILL.md, skill.json, README.md, docs/USAGE.md, examples/README.md]
+
 # 独立附属工程：不并入技能发布包，也不因目录整理改变其内部相对路径。
 standalone_projects:
   - name: PaperMind

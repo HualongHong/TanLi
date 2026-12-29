@@ -10,6 +10,7 @@
 |------|-----------|------|
 | 手握数据集，不知道能做什么研究 | `tanli-trail-blazer` | 自动完成数据画像与探索性分析，生成多个经得起反驳的研究计划供你选择 |
 | 论文投稿前，想要严苛的独立评审 | `tanli-idea-inquisitor` | 以顶刊审稿标准，从创新点、文献独创性、行文结构到语言逐层审查 |
+| 长程研究需要数十轮迭代且全程可审计 | `tanli-cycle-runner` | 长短轮交替的周期运行器：协议锁定、台账唯一事实源、守门谓词、双门禁验收、人工门控 |
 
 ### `tanli-trail-blazer` —— 数据探索与研究路径生成（开路）
 
@@ -25,12 +26,19 @@
 - **流程**：苏格拉底式审问（多角色批判性质询，凝练创新点）→ 文献独创性验证（WOS 检索式 + 题录对比表格）→ 行文结构审查（对标目标期刊）→ 语言精准度审查（只标注不代写）
 - 入口说明：[SKILL.md](skills/tanli-idea-inquisitor/SKILL.md)，使用手册：[docs/USAGE.md](skills/tanli-idea-inquisitor/docs/USAGE.md)
 
+### `tanli-cycle-runner` —— 长短轮研究周期运行（轮转）
+
+- **输入**：cycle config（预注册锁定）+ 目标与判据 + 数据门禁档案（涉及外部数据时）
+- **输出**：append-only 事件台账、轮次索引、计算式审计报告、process/science 双门禁验收、不可变快照、可独立重算的交接包
+- **流程**：协议锁定 → 短轮执行（五步记录 + 产物哈希同事务）→ 长轮综合（只综合不新开）→ 每 5/20 轮评审包纠偏 → 周期 Gate（双门禁 + 人类决策，默认停止）
+- 入口说明：[SKILL.md](skills/tanli-cycle-runner/SKILL.md)，使用手册：[docs/USAGE.md](skills/tanli-cycle-runner/docs/USAGE.md)，合成演示：`python3 skills/tanli-cycle-runner/examples/run_demo_cycle.py`
+
 ## 典型工作流
 
 ```text
 数据集
   └→ tanli-trail-blazer：探索数据禀赋 → 选择研究路径 → 研究计划书
-       └→ 研究与写作
+       └→ tanli-cycle-runner：按研究计划驱动长短轮执行（台账/门禁/审计全程留痕）
             └→ tanli-idea-inquisitor：严苛审稿 → 修改 → 再审（日志记录每轮变化）
 ```
 

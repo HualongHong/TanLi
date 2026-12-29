@@ -22,6 +22,7 @@ EXPECTED_ZIP_NAMES = {
     "tanli-trae-idea-inquisitor-v0.1.0.zip",
     "tanli-trae-trail-blazer-v0.1.0.zip",
     "tanli-trae-preset-analyst-v0.1.0.zip",
+    "tanli-trae-cycle-runner-v0.1.0.zip",
     "tanli-workbuddy-v0.1.0.zip",
 }
 
@@ -86,8 +87,10 @@ def test_build_packages_whitelist_formats_and_determinism(tmp_path):
         assert example_entries == {
             "tanli-trail-blazer/examples/README.md",
             "tanli-trail-blazer/examples/demo_health.csv",
+            "tanli-cycle-runner/examples/README.md",
         }
-        for skill in ("tanli-trail-blazer", "tanli-idea-inquisitor", "tanli-preset-analyst"):
+        for skill in ("tanli-trail-blazer", "tanli-idea-inquisitor", "tanli-preset-analyst",
+                      "tanli-cycle-runner"):
             text = zf.read(f"{skill}/SKILL.md").decode("utf-8")
             assert text.startswith("---\n")
             fm_end = text.index("\n---\n", 4)
@@ -111,7 +114,7 @@ def test_build_packages_whitelist_formats_and_determinism(tmp_path):
         assert "| tanli-preset-analyst |" in dsh_readme
         assert not any(n.startswith("plugins/tanli/skills/tanli-idea-inquisitor/examples/") for n in names)
 
-    for short in ("trail-blazer", "idea-inquisitor", "preset-analyst"):
+    for short in ("trail-blazer", "idea-inquisitor", "preset-analyst", "cycle-runner"):
         with zipfile.ZipFile(out1 / f"tanli-trae-{short}-v0.1.0.zip") as zf:
             names = zf.namelist()
             assert "SKILL.md" in names and "skill.json" in names and "docs/USAGE.md" in names
@@ -139,6 +142,7 @@ def test_check_only_and_selective_host_cli(tmp_path):
         "tanli-trae-idea-inquisitor-v0.1.0.zip",
         "tanli-trae-trail-blazer-v0.1.0.zip",
         "tanli-trae-preset-analyst-v0.1.0.zip",
+        "tanli-trae-cycle-runner-v0.1.0.zip",
     }
 
     kimi_dir = tmp_path / "kimi-only"
