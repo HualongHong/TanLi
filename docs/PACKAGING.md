@@ -27,9 +27,9 @@ python3 scripts/check_git_safety.py dist --allow-empty  # 允许空目录（仅�
 
 | 平台 | 产物 | 结构要点 | frontmatter | 安装/上架方式 |
 |------|------|----------|-------------|---------------|
-| Kimi | `tanli-kimi-v<套件版本>.zip` | 两个技能目录 `<skill>/` 平铺于包根，另含 `README-INSTALL.txt` | `name/version/description/author/license/language` | 解压复制到 `~/.agents/skills/`（Windows：`%userprofile%\.agents\skills\`）或项目技能目录 |
+| Kimi | `tanli-kimi-v<套件版本>.zip` | 全部成员技能目录 `<skill>/` 平铺于包根（当前 4 个），另含 `README-INSTALL.txt` | `name/version/description/author/license/language` | 解压复制到 `~/.agents/skills/`（Windows：`%userprofile%\.agents\skills\`）或项目技能目录 |
 | DSH (DeepSeek Harness) | `tanli-dsh-v<套件版本>.zip` | `.agents/plugins/marketplace.json` + `plugins/tanli/.codex-plugin/plugin.json` + `plugins/tanli/skills/<skill>/` | `name`（kebab）+ `description` | 解压为 git 仓库推到自有远端，在 DSH「插件」添加仓库地址 |
-| TRAE | `tanli-trae-<skill去前缀>-v<套件版本>.zip` × 2 | 每技能一个 zip，`SKILL.md` 直接位于 zip 根 | `name` + `description` | IDE「设置 → 技能与命令 → 导入本地技能」逐技能上传 |
+| TRAE | `tanli-trae-<skill去前缀>-v<套件版本>.zip` × 成员数 | 每技能一个 zip，`SKILL.md` 直接位于 zip 根 | `name` + `description` | IDE「设置 → 技能与命令 → 导入本地技能」逐技能上传 |
 | WORKbuddy | `tanli-workbuddy-v<套件版本>.zip` | `connector-meta.json`（无 MCP/凭证字段）+ `skills/<skill>/` | `name` + `description` | 按团队插件审核流程提交 |
 
 > 以上格式沿用仓库既有构建器的目标约定。本次架构整理保证了格式与包内条目稳定，但没有代替在四个真实宿主客户端中的安装验收；发布新版本前请做一次实机冒烟。

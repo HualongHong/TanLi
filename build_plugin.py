@@ -491,21 +491,35 @@ def check_sources(suite: dict | None = None) -> list[str]:
     return sorted(set(problems))
 
 
+# 各技能一句话用法提示（随 suite.yaml 成员使用；未登记的成员给通用提示）
+_KIMI_USAGE_HINTS = {
+    "tanli-trail-blazer": "- 数据探索：'请使用 tanli-trail-blazer 探索这份数据' + 上传 CSV。",
+    "tanli-idea-inquisitor": "- 论文审稿：'请使用 tanli-idea-inquisitor 评审以下论文，目标期刊：XXX'。",
+    "tanli-preset-analyst": "- 预设分析：'请使用 tanli-preset-analyst 查看可用预设并预检'（catalog → preflight → 审批后执行）。",
+    "tanli-cycle-runner": "- 周期运行：'请使用 tanli-cycle-runner 按本 cycle config 启动长短轮周期'（台账/门禁全程留痕）。",
+}
+
+
 def build_kimi(suite: dict, output_dir: Path) -> Path:
     entries: dict[str, str] = {}
     for member in suite["members"]:
         entries.update(_skill_entries(member, "kimi", "", suite=suite))
+    member_dirs = "、".join(f"{m['name']}/" for m in suite["members"])
+    hints = "\n".join(
+        _KIMI_USAGE_HINTS.get(m["name"], f"- {m['name']}: 见该目录 SKILL.md。")
+        for m in suite["members"]
+    )
+    count = len(suite["members"])
     entries["README-INSTALL.txt"] = (
         f"{suite['suite']['name_zh']} Kimi 版安装说明\n"
         "============================\n\n"
-        "1. 解压本包，得到 tanli-trail-blazer/ 与 tanli-idea-inquisitor/ 两个目录。\n"
-        "2. 将两个目录复制到本机共享技能目录：\n"
+        f"1. 解压本包，得到 {count} 个技能目录：{member_dirs}。\n"
+        "2. 将全部技能目录复制到本机共享技能目录：\n"
         "   Windows: %userprofile%\\.agents\\skills\\\n"
         "   macOS/Linux: ~/.agents/skills/\n"
         "   （Kimi Code 及共享该目录的 Agent 会自动识别；也可复制到项目级技能目录。）\n\n"
         "用法提示：\n"
-        "- 数据探索：'请使用 tanli-trail-blazer 探索这份数据' + 上传 CSV。\n"
-        "- 论文审稿：'请使用 tanli-idea-inquisitor 评审以下论文，目标期刊：XXX'。\n"
+        f"{hints}\n"
     )
     out = output_dir / f"tanli-kimi-v{suite['suite']['version']}.zip"
     _write_zip(out, entries)

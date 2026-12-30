@@ -2,7 +2,7 @@
 
 > 探骊得珠：深入探索，获取研究至宝。
 
-**TANLI** 是一套面向学术研究者的 AI 技能套件，覆盖“数据探索 → 路径规划 → 论文审稿”的研究链条。它以人机协作为核心：AI 承担数据盘点、结构化质疑与报告生成，关键判断始终由研究者做出。
+**TANLI** 是一套面向学术研究者的 AI 技能套件，覆盖“数据探索 → 预设分析 → 周期执行 → 论文审稿”的完整研究链条。它以人机协作为核心：AI 承担数据盘点、结构化质疑与报告生成，关键判断始终由研究者做出。
 
 ## 套件能做什么
 
@@ -10,6 +10,7 @@
 |------|-----------|------|
 | 手握数据集，不知道能做什么研究 | `tanli-trail-blazer` | 自动完成数据画像与探索性分析，生成多个经得起反驳的研究计划供你选择 |
 | 论文投稿前，想要严苛的独立评审 | `tanli-idea-inquisitor` | 以顶刊审稿标准，从创新点、文献独创性、行文结构到语言逐层审查 |
+| 多模态数据要做契约化分析，全程可审批、可回滚 | `tanli-preset-analyst` | 原子预设统一接入、预检、人类审批与受控执行；重型计算外置到 `preset-runner`，结果带 provenance |
 | 长程研究需要数十轮迭代且全程可审计 | `tanli-cycle-runner` | 长短轮交替的周期运行器：协议锁定、台账唯一事实源、守门谓词、双门禁验收、人工门控 |
 
 ### `tanli-trail-blazer` —— 数据探索与研究路径生成（开路）
@@ -25,6 +26,13 @@
 - **输出**：动态评审日志 + 最终评审报告（四个维度 1-5 分评级，综合建议：大修 / 小修 / 可投稿）
 - **流程**：苏格拉底式审问（多角色批判性质询，凝练创新点）→ 文献独创性验证（WOS 检索式 + 题录对比表格）→ 行文结构审查（对标目标期刊）→ 语言精准度审查（只标注不代写）
 - 入口说明：[SKILL.md](skills/tanli-idea-inquisitor/SKILL.md)，使用手册：[docs/USAGE.md](skills/tanli-idea-inquisitor/docs/USAGE.md)
+
+### `tanli-preset-analyst` —— 多模态预设数据分析（仙姑）
+
+- **输入**：测序 / 质谱 / 光谱 / 地理 / 统计建模等多模态数据 + 分析请求
+- **输出**：原子预设执行结果（`.qza`/`.qzv` 与 provenance）、JSON 契约报告、带哈希链的审批账本
+- **流程**：`catalog` 查预设（21 个已实现 + 25 个仅有契约的规划预设）→ `preflight` 离线预检 → `plan` 物化运行计划 → G1/G2/G3 人类审批 → 受控执行或异机 bundle；重型计算（QIIME 2 2026.10、R 4.5 等）全部外置到独立工程 `preset-runner`，`planned` 预设只报 `PRESET_NOT_IMPLEMENTED`，绝不输出假结果
+- 入口说明：[SKILL.md](skills/tanli-preset-analyst/SKILL.md)，使用手册：[docs/USAGE.md](skills/tanli-preset-analyst/docs/USAGE.md)
 
 ### `tanli-cycle-runner` —— 长短轮研究周期运行（轮转）
 
@@ -52,10 +60,12 @@ TANLI 是纯技能型套件（无模型供应商卡片、无 MCP 服务），因
 TanLi/
 ├── README.md / AGENTS.md      # 套件说明 / Agent 与开发约定（均入库）
 ├── suite.yaml                 # 成员、版本、平台与打包白名单（唯一清单来源）
-├── build_plugin.py            # 从 skills/ 构建四平台五个 zip → dist/
+├── build_plugin.py            # 从 skills/ 构建四平台七个 zip → dist/
 ├── skills/                    # 成员技能唯一源码目录（统一 tanli- 前缀）
 │   ├── tanli-trail-blazer/
-│   └── tanli-idea-inquisitor/
+│   ├── tanli-idea-inquisitor/
+│   ├── tanli-preset-analyst/
+│   └── tanli-cycle-runner/
 ├── scripts/                   # 安全扫描、Git 钩子安装脚本及仓库测试
 ├── .githooks/                 # pre-commit / pre-push（版本化管理）
 ├── .github/workflows/ci.yml   # Linux / Windows / macOS 离线测试、构建与安全扫描
@@ -70,16 +80,41 @@ TanLi/
 
 ## 构建与平台安装
 
+`dist/` 不入库，安装前需先克隆源码本地构建：
+
 ```bash
+git clone https://github.com/HualongHong/TanLi.git
+cd TanLi
 python3 build_plugin.py --check   # 校验清单、声明文件、白名单与待打包内容安全
-python3 build_plugin.py          # 构建全部平台到 dist/（Windows 可用 python）
+python3 build_plugin.py           # 构建全部平台到 dist/（Windows 可用 python）
 ```
+
+### 快速安装（Agent 可照此执行）
+
+以 Kimi Code 为例，安装全部 4 个技能只需三步：
+
+```bash
+# ① 构建（见上）
+python3 build_plugin.py
+
+# ② 解压到本机共享技能目录（macOS/Linux）
+python3 -m zipfile -e dist/tanli-kimi-v0.1.0.zip ~/.agents/skills/
+#    Windows PowerShell 等价命令：
+#    py -3 -m zipfile -e dist\tanli-kimi-v0.1.0.zip "$env:userprofile\.agents\skills"
+
+# ③ 验证安装：应列出 4 个 SKILL.md，缺少任何一个即安装不完整
+ls ~/.agents/skills/tanli-*/SKILL.md
+```
+
+安装后即可直接调用，例如“请使用 tanli-trail-blazer 探索这份数据”。各技能的一句话用法见包内 `README-INSTALL.txt`。
+
+### 各平台产物
 
 | 平台 | 产物（`dist/`） | 使用方式 |
 |------|-----------------|----------|
-| Kimi | `tanli-kimi-v0.1.0.zip` | 解压得到两个技能目录，复制到 `~/.agents/skills/`（或项目技能目录） |
-| DSH (DeepSeek Harness) | `tanli-dsh-v0.1.0.zip` | 插件市场布局；解压后推到你自己的插件仓库，在 DSH 中添加仓库地址安装 |
-| TRAE | `tanli-trae-trail-blazer-v0.1.0.zip`、`tanli-trae-idea-inquisitor-v0.1.0.zip` | 每个 zip 根目录直接含 `SKILL.md`，在 IDE 中逐技能导入本地 zip |
+| Kimi | `tanli-kimi-v0.1.0.zip` | 含 4 个技能目录，解压/复制到 `~/.agents/skills/`（或项目级技能目录），Kimi Code 自动识别 |
+| DSH (DeepSeek Harness) | `tanli-dsh-v0.1.0.zip` | 插件市场布局（`.agents/plugins/marketplace.json` + `plugins/tanli/`）；解压后推到你自己的插件仓库，在 DSH 中添加仓库地址安装 |
+| TRAE | `tanli-trae-trail-blazer-v0.1.0.zip`、`tanli-trae-idea-inquisitor-v0.1.0.zip`、`tanli-trae-preset-analyst-v0.1.0.zip`、`tanli-trae-cycle-runner-v0.1.0.zip` | 每个 zip 根目录直接含 `SKILL.md`，在 IDE 中逐技能导入本地 zip |
 | WORKbuddy | `tanli-workbuddy-v0.1.0.zip` | `connector-meta.json` + `skills/`，按团队插件上架流程提交审核 |
 
 平台格式细节与白名单规则见 [docs/PACKAGING.md](docs/PACKAGING.md)。平台格式沿用仓库现有构建器的约定，尚未在本次整理中逐一重做宿主商店实机验收。
